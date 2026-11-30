@@ -23,144 +23,7 @@
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preload" href="assets/fonts/victor-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/victor-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:"Victor Mono";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/victor-mono-latin-400-normal.woff2") format("woff2")}
-@font-face{font-family:"Victor Mono";font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/victor-mono-latin-500-normal.woff2") format("woff2")}
-@font-face{font-family:"Victor Mono";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/victor-mono-latin-700-normal.woff2") format("woff2")}
-@font-face{font-family:"Victor Mono";font-style:italic;font-weight:400;font-display:swap;src:url("assets/fonts/victor-mono-latin-400-italic.woff2") format("woff2")}
-@font-face{font-family:"Victor Mono";font-style:italic;font-weight:500;font-display:swap;src:url("assets/fonts/victor-mono-latin-500-italic.woff2") format("woff2")}
-:root{
-  --bg:#1e1e1e;--bg2:#262626;--ink:#ebdbb2;--mut:#a89984;--line:#363330;--acc:#fb5245;--str:#b8bb26;--kw:#fb5245;--num:#d3869b;--fn:#fac149;--ty:#8ec07c;
-  --mono:"Victor Mono",ui-monospace,Menlo,Consolas,monospace;
-  color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
-}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6ecd6;--bg2:#ede0c4;--ink:#3c3228;--mut:#6b5f55;--line:#d5c4a1;--acc:#9d0006;--str:#79740e;--kw:#9d0006;--num:#8f3f71;--fn:#b57614;--ty:#427b58;color-scheme:light}}
-:root[data-theme="light"]{--bg:#f6ecd6;--bg2:#ede0c4;--ink:#3c3228;--mut:#6b5f55;--line:#d5c4a1;--acc:#9d0006;--str:#79740e;--kw:#9d0006;--num:#8f3f71;--fn:#b57614;--ty:#427b58;color-scheme:light}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.65 var(--mono);font-variant-ligatures:common-ligatures contextual;font-feature-settings:"calt","liga";-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 32px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);z-index:-1}
-a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(18px,5vw,40px)}
-.site{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 18px;padding:22px 0;font-size:13px;color:var(--mut)}
-.site b{color:var(--ink);font-weight:500}
-.site a{text-decoration:none;margin-left:18px}.site a:hover{color:var(--acc)}
-.hero{padding:clamp(32px,8vw,88px) 0 56px;display:grid;gap:36px}
-.eyebrow{font-size:12px;color:var(--acc);letter-spacing:.14em;text-transform:uppercase;font-style:italic}
-h1{font:700 clamp(40px,13vw,88px)/1.02 var(--mono);letter-spacing:-.045em;margin:14px 0 0}
-h1 em{color:var(--acc)}
-.lead{max-width:36em;color:var(--mut);margin:0}
-.lead b{color:var(--ink);font-weight:500}
-.code{background:var(--bg2);border:1px solid var(--line);border-radius:4px;font-size:13px;line-height:1.7;overflow:hidden}
-.code .bar{display:flex;justify-content:space-between;padding:8px 14px;border-bottom:1px solid var(--line);color:var(--mut);font-size:11px;letter-spacing:.06em}
-.code pre{margin:0;padding:16px 18px;overflow-x:auto;white-space:pre;font:inherit}
-.k{color:var(--kw);font-style:italic}.s{color:var(--str)}.c{color:var(--mut);font-style:italic}.a{color:var(--num)}.f{color:var(--fn)}.y{color:var(--ty)}
-@media(min-width:860px){.hero{grid-template-columns:1.1fr 1fr;align-items:end}.hero .full{grid-column:1/-1}.hero h1{font-size:clamp(52px,6.4vw,76px)}}
-section{padding:56px 0;border-top:1px solid var(--line)}
-.sh{display:flex;gap:14px;align-items:baseline;margin-bottom:28px}
-.sh span{color:var(--acc);font-size:12px}
-h2{font:500 clamp(24px,4vw,38px)/1.1 var(--mono);letter-spacing:-.03em;margin:0}
-/* proyectos: cada uno abre con su cabecera numerada */
-.feat{display:grid;gap:22px 36px;margin-top:72px}
-.feat:first-of-type{margin-top:0}
-.pj{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-style:italic;color:var(--acc)}
-.pj::after{content:"";flex:1;border-top:1px solid var(--acc);opacity:.5}
-@media(min-width:860px){
-  .feat{grid-template-columns:1.35fr 1fr;align-items:center}
-  .feat .vis{grid-column:1;grid-row:2}
-  .feat .info{grid-column:2;grid-row:2}
-}
-.map{background:var(--bg2);border:1px solid var(--line);border-radius:4px;overflow:hidden}
-.map .bar{display:flex;justify-content:space-between;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);color:var(--mut);font-size:11px}
-.map svg{display:block;width:100%;height:auto}
-.map .leg{display:flex;gap:16px;padding:8px 14px;border-top:1px solid var(--line);font-size:11px;color:var(--mut);flex-wrap:wrap}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
-.ring{stroke:var(--mut);stroke-width:1.2;fill:none;stroke-dasharray:5 4;opacity:.55}.rv{stroke:var(--ty);stroke-width:7;fill:none;opacity:.28;stroke-linecap:round}.hv{stroke:var(--ty);stroke-width:2;fill:none;opacity:.28}.pil{fill:var(--ink)}
-.lbl{font:400 10px var(--mono);fill:var(--mut);paint-order:stroke;stroke:var(--bg2);stroke-width:3px;stroke-linejoin:round}.lbl.mk,.lbl.pl{fill:var(--ink)}
-.m1{fill:var(--acc);color:var(--acc)}.m2{fill:var(--fn);color:var(--fn)}
-.p{fill:none;stroke:currentColor;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:ping 2.6s ease-out infinite}
-@keyframes ping{from{transform:scale(.6);opacity:.9}to{transform:scale(3);opacity:0}}
-.feat h3{font:500 clamp(22px,3.4vw,30px)/1.2 var(--mono);letter-spacing:-.02em;margin:10px 0 12px}
-.feat p{color:var(--mut);margin:0 0 18px}
-.links{display:flex;gap:20px;flex-wrap:wrap}
-.links a{text-decoration-color:var(--acc);text-underline-offset:5px}
-.links a:hover{color:var(--acc)}
-.repos{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.repos a{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
-.repos .r{font-weight:500;color:var(--fn);transition:transform .25s}
-.repos .d{grid-column:1;color:var(--mut);font-size:14px}
-.repos .go{grid-row:1;grid-column:2;color:var(--mut);transition:color .2s,transform .25s}
-.repos a:hover .r{transform:translateX(6px)}.repos a:hover .go{color:var(--acc);transform:translateX(4px)}
-@media(min-width:760px){.repos a{grid-template-columns:14em 1fr auto}.repos .d{grid-column:2;grid-row:1}.repos .go{grid-column:3}}
-a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.ph{margin:72px 0 12px;font-size:12px;color:var(--acc);letter-spacing:.14em;text-transform:uppercase;font-style:italic}
-.mh{margin:28px 0 8px;font-size:12px;color:var(--acc);letter-spacing:.14em;text-transform:uppercase;font-style:italic}
-.press{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.press a{display:block;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.5;text-decoration:none;color:var(--mut);transition:color .2s}
-.press a:hover,.press a:focus-visible{color:var(--ink)}
-.pd{display:block;color:var(--fn);font-size:11px;letter-spacing:.06em;font-style:normal}
-.map .bar span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.map .bar span:last-child{white-space:nowrap}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:0 0 18px}
-.stats div{background:var(--bg);padding:10px 12px;font-size:11px;color:var(--mut)}
-.stats b{display:block;font-size:17px;font-weight:500;color:var(--fn)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
-.chips span{border:1px solid var(--line);border-radius:3px;padding:2px 9px;font-size:12px;color:var(--ty)}
-.sys{max-width:46em;margin:28px 0 0;color:var(--mut)}.sys b{color:var(--ink);font-weight:500}
-/* campo y código */
-.about{display:grid;gap:28px}
-@media(min-width:860px){.about{grid-template-columns:1fr 1.3fr;align-items:start}}
-.about p{margin:0;color:var(--mut);max-width:30em}
-.about p b{color:var(--ink);font-weight:500}
-.ln{display:block}
-.js .rev:not(.in) .ln{opacity:0}
-.in .ln{animation:li .45s ease backwards;animation-delay:calc(var(--i)*70ms)}
-@keyframes li{from{opacity:0;transform:translateX(-8px)}}
-.contact{font:500 clamp(20px,3.4vw,34px)/1.4 var(--mono);letter-spacing:-.02em;margin:0 0 18px}
-.contact a{text-decoration-color:var(--acc);text-underline-offset:6px}
-.foot{padding:28px 0 40px;color:var(--mut);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line)}
-.skip{position:absolute;left:12px;top:-80px;background:var(--acc);color:var(--bg);padding:8px 14px;border-radius:3px;z-index:20;text-decoration:none}
-.skip:focus{top:calc(env(safe-area-inset-top,0px) + 8px)}
-/* ficha del hero */
-.spec dl{margin:0;padding:4px 18px}
-.spec .row{display:grid;grid-template-columns:7.5em 1fr;gap:2px 14px;padding:10px 0;border-bottom:1px solid var(--line)}
-.spec .row:last-child{border-bottom:0}
-.spec dt{color:var(--kw);font-style:italic}
-.spec dd{margin:0;display:flex;flex-wrap:wrap;gap:0 14px;color:var(--str)}
-.spec dd.role{color:var(--ink);font-weight:500}
-.spec dd b{color:var(--num);font-weight:500}
-/* tabla de incidencias */
-.tabla{border-top:1px solid var(--line);padding:12px 14px 8px}
-.tabla table{width:100%;border-collapse:collapse;font-size:12px}
-.tabla caption{text-align:left;color:var(--mut);padding-bottom:6px}
-.tabla th,.tabla td{padding:6px 0;text-align:right;border-bottom:1px solid var(--line);font-weight:400}
-.tabla th:first-child{text-align:left}
-.tabla thead th{color:var(--mut);font-size:11px}
-.tabla tbody th{color:var(--ink)}
-.tabla td{font-variant-numeric:tabular-nums;color:var(--ink)}
-.tabla tfoot th,.tabla tfoot td{color:var(--fn);border-bottom:0;font-weight:500}
-.tabla p{margin:8px 0 4px;font-size:11px;color:var(--mut)}
-.tabla p a{text-decoration-color:var(--acc);text-underline-offset:3px}
-/* publicaciones */
-.post{display:grid;gap:10px 28px}
-@media(min-width:860px){.post{grid-template-columns:11em 1fr}}
-.pm{margin:0;display:flex;gap:12px;color:var(--mut);font-size:12px}
-@media(min-width:860px){.pm{flex-direction:column;gap:2px;padding-top:6px}}
-.pm time{color:var(--fn)}
-.post h3{font:500 clamp(20px,3vw,26px)/1.25 var(--mono);letter-spacing:-.02em;margin:0 0 12px;max-width:30em}
-.post .res{color:var(--mut);margin:0 0 14px;max-width:46em}
-.post details{margin:0 0 18px;max-width:46em}
-.post summary{cursor:pointer;width:max-content;max-width:100%;text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:5px}
-.post summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.post .txt{margin-top:14px;padding-left:16px;border-left:1px solid var(--line);color:var(--mut)}
-.post .txt p{margin:0 0 14px}
-.post .txt ul{margin:0 0 14px;padding-left:1.2em}
-.post .txt a{text-decoration-color:var(--acc);text-underline-offset:4px;overflow-wrap:anywhere}
-.tags{list-style:none;margin:16px 0 0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
-.tags li{border:1px solid var(--line);border-radius:3px;padding:2px 9px;font-size:12px;color:var(--ty)}
-@media(max-width:560px){.code{font-size:12px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -206,28 +69,34 @@ a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
     <div class="vis">
     <div class="map">
       <div class="bar"><span>obraseincidenciaszaragoza.es</span><span>esquema · no a escala</span></div>
-      <svg viewBox="0 30 420 340" role="img" aria-label="Esquema de Zaragoza con el Ebro, el Huerva, el cinturón Z-30 y cuatro obras de ejemplo: Coso y plaza San Miguel, Portillo, parque Tío Jorge y avenida Valencia">
-        <path class="ring" d="M15.0 180.6C18.5 145.8 30.0 105.7 45.0 80.3C60.0 54.8 80.0 40.1 105.0 28.1C129.9 16.1 164.9 8.0 194.9 8.0C224.9 8.0 257.4 16.1 284.9 28.1C312.4 40.1 339.8 54.8 359.8 80.3C379.8 105.7 399.8 143.8 404.8 180.6C409.8 217.4 399.8 268.9 389.8 301.0C379.8 333.1 367.3 355.2 344.8 373.2C322.3 391.3 287.4 402.6 254.9 409.3C222.4 416.0 179.9 419.4 149.9 413.3C119.9 407.3 96.0 393.9 75.0 373.2C54.0 352.5 34.0 321.0 24.0 288.9C14.0 256.8 11.5 215.4 15.0 180.6Z"/>
-        <path class="rv" d="M-45.0 48.2C-32.5 52.8 7.5 69.6 30.0 76.2C52.5 82.9 73.5 84.3 90.0 88.3C106.4 92.3 117.4 93.0 128.9 100.3C140.4 107.7 149.4 121.4 158.9 132.4C168.4 143.5 174.9 158.2 185.9 166.5C196.9 174.9 210.9 178.6 224.9 182.6C238.9 186.6 253.9 187.3 269.9 190.6C285.9 194.0 305.9 195.0 320.8 202.7C335.8 210.3 348.3 223.1 359.8 236.8C371.3 250.5 379.8 266.2 389.8 284.9C399.8 303.7 410.3 326.4 419.8 349.1C429.3 371.9 439.3 402.6 446.8 421.4C454.3 440.1 461.8 454.8 464.8 461.5"/>
-        <path class="hv" d="M119.9 433.4C124.9 421.4 142.4 384.6 149.9 361.2C157.4 337.8 160.4 315.0 164.9 292.9C169.4 270.9 171.4 247.8 176.9 228.7C182.4 209.7 194.4 186.9 197.9 178.6"/>
-        <rect class="pil" x="226.1" y="192.4" width="6" height="6"/><text class="lbl pl" x="236.1" y="198.4">Pilar</text>
-        <text class="lbl" x="149.9" y="60.2">Actur</text>
-        <text class="lbl" x="248.9" y="116.4">Arrabal</text>
-        <text class="lbl" x="212.9" y="210.7">Casco</text>
-        <text class="lbl" x="81.0" y="220.7">Delicias</text>
-        <text class="lbl" x="314.9" y="268.9">Las Fuentes</text>
-        <text class="lbl" x="248.9" y="345.1">Torrero</text>
-        <text class="lbl" x="90.0" y="140.5">Expo</text>
-        <g><circle class="m2" cx="234.5" cy="206.7" r="4"/><circle class="p m2" cx="234.5" cy="206.7" r="4" style="animation-delay:0.0s"/>
-        <text class="lbl mk" x="243.5" y="210.2" text-anchor="start">Coso · pl. San Miguel</text></g>
-        <g><circle class="m2" cx="169.4" cy="240.8" r="4"/><circle class="p m2" cx="169.4" cy="240.8" r="4" style="animation-delay:0.6s"/>
-        <text class="lbl mk" x="160.4" y="244.3" text-anchor="end">Portillo</text></g>
-        <g><circle class="m2" cx="241.4" cy="132.4" r="4"/><circle class="p m2" cx="241.4" cy="132.4" r="4" style="animation-delay:1.2s"/>
-        <text class="lbl mk" x="250.4" y="135.9" text-anchor="start">Parque Tío Jorge</text></g>
-        <g><circle class="m2" cx="187.4" cy="292.9" r="4"/><circle class="p m2" cx="187.4" cy="292.9" r="4" style="animation-delay:1.8s"/>
-        <text class="lbl mk" x="196.4" y="296.4" text-anchor="start">Av. Valencia</text></g>
-        </svg>
-      <div class="leg"><span><i class="dot" style="background:var(--fn)"></i>obra</span><span>ubicaciones aproximadas</span></div>
+      <svg id="mapa" viewBox="0 0 420 340" role="img" aria-label="Esquema de los principales ejes viarios de Zaragoza (Ebro, Z-30, Z-40, A-2, AP-68, rondas y avenidas) con los avisos activos de cada uno">
+        <path class="rv" d="M-10 70C60 85 130 100 170 135S250 160 300 172S390 215 430 275"/>
+        <text class="lbl eb" x="24" y="80">Ebro</text>
+        <ellipse class="ring" cx="210" cy="170" rx="200" ry="152"/>
+        <ellipse class="z30" cx="210" cy="170" rx="120" ry="92"/>
+        <path class="rd au" d="M320 150L416 108M150 120L40 40M150 215L20 288"/>
+        <path class="rd" d="M215 170L266 22M205 170L140 30M212 170L216 322M195 178L12 200M151 116A92 70 0 0 1 269 116M179 236A92 70 0 0 1 119 182M196 188Q215 192 240 184"/>
+        <rect class="pil" x="218" y="154" width="5" height="5"/><text class="lbl pl" x="227" y="160">Pilar</text>
+        <text class="rl au" x="346" y="56">Z-40</text><text class="rl au" x="304" y="240">Z-30</text>
+        <text class="rl au" x="414" y="100" text-anchor="end">A-2 · Barcelona</text>
+        <text class="rl au" x="44" y="32">AP-68 · Bilbao</text>
+        <text class="rl au" x="6" y="306">A-2 · Madrid</text>
+        <text class="rl" x="136" y="19" text-anchor="end">Av. Navarra</text>
+        <text class="rl" x="272" y="26">Av. Cataluña</text>
+        <text class="rl" x="222" y="334">Av. Valencia</text>
+        <text class="rl" x="14" y="216">Av. Madrid</text>
+        <text class="rl" x="210" y="90" text-anchor="middle">Ronda Norte</text>
+        <text class="rl" x="176" y="252" text-anchor="end">R. Hispanidad</text>
+        <g id="mk"></g>
+      </svg>
+      <div class="leg"><span><i class="dot" style="background:var(--acc)"></i>corte</span><span><i class="dot" style="background:var(--fn)"></i>obra</span><span><i class="dot" style="background:var(--mut)"></i>otros</span><span>orientación aproximada</span></div>
+      <ul class="avisos" id="avisos" aria-label="Avisos principales por vía">
+        <li><i class="dot" style="background:var(--acc)"></i>Pedro Cerbuna <b>3 cortes</b></li>
+        <li><i class="dot" style="background:var(--acc)"></i>Av. Valencia <b>2 cortes</b></li>
+        <li><i class="dot" style="background:var(--acc)"></i>Coso <b>1 corte</b></li>
+        <li><i class="dot" style="background:var(--fn)"></i>R. Hispanidad <b>1 obra</b></li>
+        <li><i class="dot" style="background:var(--fn)"></i>Mª Agustín <b>1 obra</b></li>
+      </ul>
       <div class="tabla" id="tabla">
         <table>
           <caption>Incidencias en el mapa, por tipo y fuente · datos del <time id="sync" datetime="2026-11-30T00:01+01:00">30.11.2026, 00:01</time></caption>
@@ -239,7 +108,7 @@ a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
           </tbody>
           <tfoot><tr><th scope="row">Total</th><td id="t-Ayuntamiento">55</td><td id="t-DGT">6</td><td id="t-total">61</td></tr></tfoot>
         </table>
-        <p><span id="sin">3</span> más sin ubicar · <a href="https://obraseincidenciaszaragoza.es/data/incidencias.json">ver los datos (JSON) ↗</a></p>
+        <p><a href="https://obraseincidenciaszaragoza.es/data/incidencias.json">ver los datos (JSON) ↗</a></p>
       </div>
     </div>
     </div>
@@ -370,33 +239,6 @@ a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 <footer class="foot"><span>© 2026 Adan Nahir Abad M.</span><span>Hecho en Zaragoza</span></footer>
 </div>
 
-<script>
-const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
-// los bloques de código entran línea a línea al hacerse visibles
-const io=reduce||!("IntersectionObserver" in window)?null:new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}}),{threshold:.3});
-document.querySelectorAll(".rev").forEach(el=>io?io.observe(el):el.classList.add("in"));
-// La tabla trae una instantánea real del JSON (30.11.2026). Si el navegador puede leerlo, se actualiza con datos en vivo.
-const DATA="https://obraseincidenciaszaragoza.es/data/incidencias.json";
-fetch(DATA,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
-  const c={};
-  for(const i of d.incidencias){const t=i.tipo==="Corte"||i.tipo==="Obras"?i.tipo:"Otros";c[t]=c[t]||{};c[t][i.fuente]=(c[t][i.fuente]||0)+1}
-  const tot={Ayuntamiento:0,DGT:0};
-  document.querySelectorAll("#tabla tbody tr").forEach(tr=>{
-    let sum=0;
-    tr.querySelectorAll("td").forEach(td=>{
-      const f=td.dataset.f;
-      if(f==="total"){td.textContent=sum;return}
-      const v=(c[tr.dataset.tipo]&&c[tr.dataset.tipo][f])||0;
-      td.textContent=v;sum+=v;tot[f]+=v;
-    });
-  });
-  document.getElementById("t-Ayuntamiento").textContent=tot.Ayuntamiento;
-  document.getElementById("t-DGT").textContent=tot.DGT;
-  document.getElementById("t-total").textContent=tot.Ayuntamiento+tot.DGT;
-  if(typeof d.sin_ubicar==="number")document.getElementById("sin").textContent=d.sin_ubicar;
-  const t=document.getElementById("sync"),f=new Date(d.actualizado);
-  if(!isNaN(f)){t.dateTime=d.actualizado;t.textContent=new Intl.DateTimeFormat("es-ES",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Madrid"}).format(f)}
-}).catch(()=>{/* se mantiene la instantánea */});
-</script>
+<script type="module" src="assets/js/main.js"></script>
 </body>
 </html>
