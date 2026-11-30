@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adan Nahir Abad M. · Técnico de sistemas de seguridad · Zaragoza</title>
+<meta name="description" content="Técnico de sistemas electrónicos de seguridad en Zaragoza. Proyectos, publicaciones y laboratorio personal.">
+<link rel="canonical" href="https://aabadmo4.github.io/">
+<meta name="theme-color" content="#1e1e1e">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Adan Nahir Abad M.">
+<meta property="og:title" content="Adan Nahir Abad M. · Técnico de sistemas de seguridad">
+<meta property="og:description" content="Técnico de sistemas electrónicos de seguridad en Zaragoza. Proyectos, publicaciones y laboratorio personal.">
+<meta property="og:url" content="https://aabadmo4.github.io/">
+<meta property="og:image" content="https://aabadmo4.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Adan N. Abad M. — técnico de sistemas electrónicos de seguridad">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Adan Nahir Abad Mora","url":"https://aabadmo4.github.io/","jobTitle":"Técnico de sistemas electrónicos de seguridad","address":{"@type":"PostalAddress","addressLocality":"Zaragoza","addressCountry":"ES"},"sameAs":["https://www.linkedin.com/in/aabadmo","https://github.com/aabadmo4","https://github.com/TechECS"]}</script>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" href="assets/fonts/victor-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/victor-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Victor Mono";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/victor-mono-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Victor Mono";font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/victor-mono-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Victor Mono";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/victor-mono-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Victor Mono";font-style:italic;font-weight:400;font-display:swap;src:url("assets/fonts/victor-mono-latin-400-italic.woff2") format("woff2")}
+@font-face{font-family:"Victor Mono";font-style:italic;font-weight:500;font-display:swap;src:url("assets/fonts/victor-mono-latin-500-italic.woff2") format("woff2")}
+:root{
+  --bg:#1e1e1e;--bg2:#262626;--ink:#ebdbb2;--mut:#a89984;--line:#363330;--acc:#fb5245;--str:#b8bb26;--kw:#fb5245;--num:#d3869b;--fn:#fac149;--ty:#8ec07c;
+  --mono:"Victor Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6ecd6;--bg2:#ede0c4;--ink:#3c3228;--mut:#6b5f55;--line:#d5c4a1;--acc:#9d0006;--str:#79740e;--kw:#9d0006;--num:#8f3f71;--fn:#b57614;--ty:#427b58;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f6ecd6;--bg2:#ede0c4;--ink:#3c3228;--mut:#6b5f55;--line:#d5c4a1;--acc:#9d0006;--str:#79740e;--kw:#9d0006;--num:#8f3f71;--fn:#b57614;--ty:#427b58;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.65 var(--mono);font-variant-ligatures:common-ligatures contextual;font-feature-settings:"calt","liga";-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 32px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);z-index:-1}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(18px,5vw,40px)}
+.site{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 18px;padding:22px 0;font-size:13px;color:var(--mut)}
+.site b{color:var(--ink);font-weight:500}
+.site a{text-decoration:none;margin-left:18px}.site a:hover{color:var(--acc)}
+.hero{padding:clamp(32px,8vw,88px) 0 56px;display:grid;gap:36px}
+.eyebrow{font-size:12px;color:var(--acc);letter-spacing:.14em;text-transform:uppercase;font-style:italic}
+h1{font:700 clamp(40px,13vw,88px)/1.02 var(--mono);letter-spacing:-.045em;margin:14px 0 0}
+h1 em{color:var(--acc)}
+.lead{max-width:36em;color:var(--mut);margin:0}
+.lead b{color:var(--ink);font-weight:500}
+.code{background:var(--bg2);border:1px solid var(--line);border-radius:4px;font-size:13px;line-height:1.7;overflow:hidden}
+.code .bar{display:flex;justify-content:space-between;padding:8px 14px;border-bottom:1px solid var(--line);color:var(--mut);font-size:11px;letter-spacing:.06em}
+.code pre{margin:0;padding:16px 18px;overflow-x:auto;white-space:pre;font:inherit}
+.k{color:var(--kw);font-style:italic}.s{color:var(--str)}.c{color:var(--mut);font-style:italic}.a{color:var(--num)}.f{color:var(--fn)}.y{color:var(--ty)}
+@media(min-width:860px){.hero{grid-template-columns:1.1fr 1fr;align-items:end}.hero .full{grid-column:1/-1}.hero h1{font-size:clamp(52px,6.4vw,76px)}}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.sh{display:flex;gap:14px;align-items:baseline;margin-bottom:28px}
+.sh span{color:var(--acc);font-size:12px}
+h2{font:500 clamp(24px,4vw,38px)/1.1 var(--mono);letter-spacing:-.03em;margin:0}
+/* proyectos: cada uno abre con su cabecera numerada */
+.feat{display:grid;gap:22px 36px;margin-top:72px}
+.feat:first-of-type{margin-top:0}
+.pj{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-style:italic;color:var(--acc)}
+.pj::after{content:"";flex:1;border-top:1px solid var(--acc);opacity:.5}
+@media(min-width:860px){
+  .feat{grid-template-columns:1.35fr 1fr;align-items:center}
+  .feat .vis{grid-column:1;grid-row:2}
+  .feat .info{grid-column:2;grid-row:2}
+}
+.map{background:var(--bg2);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.map .bar{display:flex;justify-content:space-between;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);color:var(--mut);font-size:11px}
+.map svg{display:block;width:100%;height:auto}
+.map .leg{display:flex;gap:16px;padding:8px 14px;border-top:1px solid var(--line);font-size:11px;color:var(--mut);flex-wrap:wrap}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.ring{stroke:var(--mut);stroke-width:1.2;fill:none;stroke-dasharray:5 4;opacity:.55}.rv{stroke:var(--ty);stroke-width:7;fill:none;opacity:.28;stroke-linecap:round}.hv{stroke:var(--ty);stroke-width:2;fill:none;opacity:.28}.pil{fill:var(--ink)}
+.lbl{font:400 10px var(--mono);fill:var(--mut);paint-order:stroke;stroke:var(--bg2);stroke-width:3px;stroke-linejoin:round}.lbl.mk,.lbl.pl{fill:var(--ink)}
+.m1{fill:var(--acc);color:var(--acc)}.m2{fill:var(--fn);color:var(--fn)}
+.p{fill:none;stroke:currentColor;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:ping 2.6s ease-out infinite}
+@keyframes ping{from{transform:scale(.6);opacity:.9}to{transform:scale(3);opacity:0}}
+.feat h3{font:500 clamp(22px,3.4vw,30px)/1.2 var(--mono);letter-spacing:-.02em;margin:10px 0 12px}
+.feat p{color:var(--mut);margin:0 0 18px}
+.links{display:flex;gap:20px;flex-wrap:wrap}
+.links a{text-decoration-color:var(--acc);text-underline-offset:5px}
+.links a:hover{color:var(--acc)}
+.repos{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.repos a{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.repos .r{font-weight:500;color:var(--fn);transition:transform .25s}
+.repos .d{grid-column:1;color:var(--mut);font-size:14px}
+.repos .go{grid-row:1;grid-column:2;color:var(--mut);transition:color .2s,transform .25s}
+.repos a:hover .r{transform:translateX(6px)}.repos a:hover .go{color:var(--acc);transform:translateX(4px)}
+@media(min-width:760px){.repos a{grid-template-columns:14em 1fr auto}.repos .d{grid-column:2;grid-row:1}.repos .go{grid-column:3}}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.ph{margin:72px 0 12px;font-size:12px;color:var(--acc);letter-spacing:.14em;text-transform:uppercase;font-style:italic}
+.mh{margin:28px 0 8px;font-size:12px;color:var(--acc);letter-spacing:.14em;text-transform:uppercase;font-style:italic}
+.press{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.press a{display:block;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.5;text-decoration:none;color:var(--mut);transition:color .2s}
+.press a:hover,.press a:focus-visible{color:var(--ink)}
+.pd{display:block;color:var(--fn);font-size:11px;letter-spacing:.06em;font-style:normal}
+.map .bar span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.map .bar span:last-child{white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:0 0 18px}
+.stats div{background:var(--bg);padding:10px 12px;font-size:11px;color:var(--mut)}
+.stats b{display:block;font-size:17px;font-weight:500;color:var(--fn)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.chips span{border:1px solid var(--line);border-radius:3px;padding:2px 9px;font-size:12px;color:var(--ty)}
+.sys{max-width:46em;margin:28px 0 0;color:var(--mut)}.sys b{color:var(--ink);font-weight:500}
+/* campo y código */
+.about{display:grid;gap:28px}
+@media(min-width:860px){.about{grid-template-columns:1fr 1.3fr;align-items:start}}
+.about p{margin:0;color:var(--mut);max-width:30em}
+.about p b{color:var(--ink);font-weight:500}
+.ln{display:block}
+.js .rev:not(.in) .ln{opacity:0}
+.in .ln{animation:li .45s ease backwards;animation-delay:calc(var(--i)*70ms)}
+@keyframes li{from{opacity:0;transform:translateX(-8px)}}
+.contact{font:500 clamp(20px,3.4vw,34px)/1.4 var(--mono);letter-spacing:-.02em;margin:0 0 18px}
+.contact a{text-decoration-color:var(--acc);text-underline-offset:6px}
+.foot{padding:28px 0 40px;color:var(--mut);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line)}
+.skip{position:absolute;left:12px;top:-80px;background:var(--acc);color:var(--bg);padding:8px 14px;border-radius:3px;z-index:20;text-decoration:none}
+.skip:focus{top:calc(env(safe-area-inset-top,0px) + 8px)}
+/* ficha del hero */
+.spec dl{margin:0;padding:4px 18px}
+.spec .row{display:grid;grid-template-columns:7.5em 1fr;gap:2px 14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.spec .row:last-child{border-bottom:0}
+.spec dt{color:var(--kw);font-style:italic}
+.spec dd{margin:0;display:flex;flex-wrap:wrap;gap:0 14px;color:var(--str)}
+.spec dd.role{color:var(--ink);font-weight:500}
+.spec dd b{color:var(--num);font-weight:500}
+/* tabla de incidencias */
+.tabla{border-top:1px solid var(--line);padding:12px 14px 8px}
+.tabla table{width:100%;border-collapse:collapse;font-size:12px}
+.tabla caption{text-align:left;color:var(--mut);padding-bottom:6px}
+.tabla th,.tabla td{padding:6px 0;text-align:right;border-bottom:1px solid var(--line);font-weight:400}
+.tabla th:first-child{text-align:left}
+.tabla thead th{color:var(--mut);font-size:11px}
+.tabla tbody th{color:var(--ink)}
+.tabla td{font-variant-numeric:tabular-nums;color:var(--ink)}
+.tabla tfoot th,.tabla tfoot td{color:var(--fn);border-bottom:0;font-weight:500}
+.tabla p{margin:8px 0 4px;font-size:11px;color:var(--mut)}
+.tabla p a{text-decoration-color:var(--acc);text-underline-offset:3px}
+/* publicaciones */
+.post{display:grid;gap:10px 28px}
+@media(min-width:860px){.post{grid-template-columns:11em 1fr}}
+.pm{margin:0;display:flex;gap:12px;color:var(--mut);font-size:12px}
+@media(min-width:860px){.pm{flex-direction:column;gap:2px;padding-top:6px}}
+.pm time{color:var(--fn)}
+.post h3{font:500 clamp(20px,3vw,26px)/1.25 var(--mono);letter-spacing:-.02em;margin:0 0 12px;max-width:30em}
+.post .res{color:var(--mut);margin:0 0 14px;max-width:46em}
+.post details{margin:0 0 18px;max-width:46em}
+.post summary{cursor:pointer;width:max-content;max-width:100%;text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:5px}
+.post summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.post .txt{margin-top:14px;padding-left:16px;border-left:1px solid var(--line);color:var(--mut)}
+.post .txt p{margin:0 0 14px}
+.post .txt ul{margin:0 0 14px;padding-left:1.2em}
+.post .txt a{text-decoration-color:var(--acc);text-underline-offset:4px;overflow-wrap:anywhere}
+.tags{list-style:none;margin:16px 0 0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.tags li{border:1px solid var(--line);border-radius:3px;padding:2px 9px;font-size:12px;color:var(--ty)}
+@media(max-width:560px){.code{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="wrap">
+<header class="site"><b>~/aabadmo4</b><nav aria-label="Principal"><a href="#proyectos">proyectos</a><a href="#publicaciones">publicaciones</a><a href="#lab">laboratorio</a><a href="#campo">trabajo</a><a href="#sistemas">sistemas</a><a href="#contacto">contacto</a></nav></header>
+
+<main id="contenido">
+<div class="hero">
+  <div>
+    <div class="eyebrow">Seguridad electrónica · Zaragoza</div>
+    <h1>Adan Nahir<br><em>Abad M.</em></h1>
+  </div>
+  <aside class="code spec" aria-labelledby="ficha-t">
+    <div class="bar"><span id="ficha-t">perfil</span><span>Zaragoza, España</span></div>
+    <dl class="rev">
+      <div class="row ln" style="--i:0"><dt>rol</dt><dd class="role">Técnico de sistemas electrónicos de seguridad</dd></div>
+      <div class="row ln" style="--i:1"><dt>experiencia</dt><dd><span><b>5 años</b> sistemas corporativos · contact-center</span><span><b>4 años</b> sistemas de seguridad</span></dd></div>
+      <div class="row ln" style="--i:2"><dt>seguridad</dt><dd><span>Intrusión</span><span>CCTV</span><span>Videoanalítica</span><span>Control de accesos</span></dd></div>
+      <div class="row ln" style="--i:3"><dt>desarrollo</dt><dd><span>C#</span><span>PHP</span><span>JavaScript</span><span>Laravel</span><span>MySQL</span></dd></div>
+      <div class="row ln" style="--i:4"><dt>redes</dt><dd><span>MikroTik</span><span>OpenWrt</span><span>VPN</span><span>Directorio Activo</span></dd></div>
+      <div class="row ln" style="--i:5"><dt>automatiza</dt><dd><span>GitHub Actions</span><span>Docker</span></dd></div>
+    </dl>
+  </aside>
+  <p class="lead full">Trabajo como <b>técnico de sistemas electrónicos de seguridad</b>: alarmas, CCTV, videoanalítica y control de accesos. En mi tiempo libre, y por mi cuenta, programo, monto redes y desarrollo herramientas que me hacen falta.</p>
+</div>
+
+<section id="proyectos" aria-labelledby="h-proyectos">
+  <div class="sh"><span aria-hidden="true">01</span><h2 id="h-proyectos">Proyectos</h2></div>
+
+  <article class="feat" aria-labelledby="h-oi">
+    <p class="pj">Proyecto 1/2 · principal · en producción</p>
+    <div class="info">
+      <h3 id="h-oi">Obras e Incidencias Zaragoza</h3>
+      <p>Me cansé de encontrarme calles cortadas sin aviso y construí el mapa que faltaba. Cruza los datos de obras y cortes del Ayuntamiento y de la DGT, y se actualiza solo con GitHub Actions. Sin servidor que mantener ni nada que pagar.</p>
+      <div class="stats"><div><b>cada hora</b>actualización</div><div><b>0</b>servidores</div><div><b>1 semana</b>de ratos libres</div><div><b>AGPLv3</b>código abierto</div></div>
+      <div class="links"><a href="https://obraseincidenciaszaragoza.es/">abrir la web ↗</a><a href="https://github.com/aabadmo4/oi_zgz">ver el código →</a></div>
+      <p class="mh" id="h-medios">En los medios</p>
+      <ul class="press" aria-labelledby="h-medios">
+        <li><a href="https://www.heraldo.es/noticias/aragon/zaragoza/2026/11/09/joven-desarrolla-pagina-web-informa-obras-zaragoza-necesidad-real-2063455.html"><time class="pd" datetime="2026-11-09">09.11.2026</time>Heraldo de Aragón: “Nace de una necesidad real” ↗</a></li>
+        <li><a href="https://soundcloud.com/diarioaragones/11-noviembre-2026-esto-es-1"><time class="pd" datetime="2026-11-11">11.11.2026</time>Ebro FM, “Esto es Aragón”: la entrevista ↗</a></li>
+      </ul>
+    </div>
+    <div class="vis">
+    <div class="map">
+      <div class="bar"><span>obraseincidenciaszaragoza.es</span><span>esquema · no a escala</span></div>
+      <svg viewBox="0 30 420 340" role="img" aria-label="Esquema de Zaragoza con el Ebro, el Huerva, el cinturón Z-30 y cuatro obras de ejemplo: Coso y plaza San Miguel, Portillo, parque Tío Jorge y avenida Valencia">
+        <path class="ring" d="M15.0 180.6C18.5 145.8 30.0 105.7 45.0 80.3C60.0 54.8 80.0 40.1 105.0 28.1C129.9 16.1 164.9 8.0 194.9 8.0C224.9 8.0 257.4 16.1 284.9 28.1C312.4 40.1 339.8 54.8 359.8 80.3C379.8 105.7 399.8 143.8 404.8 180.6C409.8 217.4 399.8 268.9 389.8 301.0C379.8 333.1 367.3 355.2 344.8 373.2C322.3 391.3 287.4 402.6 254.9 409.3C222.4 416.0 179.9 419.4 149.9 413.3C119.9 407.3 96.0 393.9 75.0 373.2C54.0 352.5 34.0 321.0 24.0 288.9C14.0 256.8 11.5 215.4 15.0 180.6Z"/>
+        <path class="rv" d="M-45.0 48.2C-32.5 52.8 7.5 69.6 30.0 76.2C52.5 82.9 73.5 84.3 90.0 88.3C106.4 92.3 117.4 93.0 128.9 100.3C140.4 107.7 149.4 121.4 158.9 132.4C168.4 143.5 174.9 158.2 185.9 166.5C196.9 174.9 210.9 178.6 224.9 182.6C238.9 186.6 253.9 187.3 269.9 190.6C285.9 194.0 305.9 195.0 320.8 202.7C335.8 210.3 348.3 223.1 359.8 236.8C371.3 250.5 379.8 266.2 389.8 284.9C399.8 303.7 410.3 326.4 419.8 349.1C429.3 371.9 439.3 402.6 446.8 421.4C454.3 440.1 461.8 454.8 464.8 461.5"/>
+        <path class="hv" d="M119.9 433.4C124.9 421.4 142.4 384.6 149.9 361.2C157.4 337.8 160.4 315.0 164.9 292.9C169.4 270.9 171.4 247.8 176.9 228.7C182.4 209.7 194.4 186.9 197.9 178.6"/>
+        <rect class="pil" x="226.1" y="192.4" width="6" height="6"/><text class="lbl pl" x="236.1" y="198.4">Pilar</text>
+        <text class="lbl" x="149.9" y="60.2">Actur</text>
+        <text class="lbl" x="248.9" y="116.4">Arrabal</text>
+        <text class="lbl" x="212.9" y="210.7">Casco</text>
+        <text class="lbl" x="81.0" y="220.7">Delicias</text>
+        <text class="lbl" x="314.9" y="268.9">Las Fuentes</text>
+        <text class="lbl" x="248.9" y="345.1">Torrero</text>
+        <text class="lbl" x="90.0" y="140.5">Expo</text>
+        <g><circle class="m2" cx="234.5" cy="206.7" r="4"/><circle class="p m2" cx="234.5" cy="206.7" r="4" style="animation-delay:0.0s"/>
+        <text class="lbl mk" x="243.5" y="210.2" text-anchor="start">Coso · pl. San Miguel</text></g>
+        <g><circle class="m2" cx="169.4" cy="240.8" r="4"/><circle class="p m2" cx="169.4" cy="240.8" r="4" style="animation-delay:0.6s"/>
+        <text class="lbl mk" x="160.4" y="244.3" text-anchor="end">Portillo</text></g>
+        <g><circle class="m2" cx="241.4" cy="132.4" r="4"/><circle class="p m2" cx="241.4" cy="132.4" r="4" style="animation-delay:1.2s"/>
+        <text class="lbl mk" x="250.4" y="135.9" text-anchor="start">Parque Tío Jorge</text></g>
+        <g><circle class="m2" cx="187.4" cy="292.9" r="4"/><circle class="p m2" cx="187.4" cy="292.9" r="4" style="animation-delay:1.8s"/>
+        <text class="lbl mk" x="196.4" y="296.4" text-anchor="start">Av. Valencia</text></g>
+        </svg>
+      <div class="leg"><span><i class="dot" style="background:var(--fn)"></i>obra</span><span>ubicaciones aproximadas</span></div>
+      <div class="tabla" id="tabla">
+        <table>
+          <caption>Incidencias en el mapa, por tipo y fuente · datos del <time id="sync" datetime="2026-11-30T00:01+01:00">30.11.2026, 00:01</time></caption>
+          <thead><tr><th scope="col">Tipo</th><th scope="col">Ayuntamiento</th><th scope="col">DGT</th><th scope="col">Total</th></tr></thead>
+          <tbody>
+            <tr data-tipo="Corte"><th scope="row"><i class="dot" aria-hidden="true" style="background:var(--acc)"></i>Cortes</th><td data-f="Ayuntamiento">17</td><td data-f="DGT">0</td><td data-f="total">17</td></tr>
+            <tr data-tipo="Obras"><th scope="row"><i class="dot" aria-hidden="true" style="background:var(--fn)"></i>Obras</th><td data-f="Ayuntamiento">10</td><td data-f="DGT">3</td><td data-f="total">13</td></tr>
+            <tr data-tipo="Otros"><th scope="row"><i class="dot" aria-hidden="true" style="background:var(--mut)"></i>Otros</th><td data-f="Ayuntamiento">28</td><td data-f="DGT">3</td><td data-f="total">31</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Total</th><td id="t-Ayuntamiento">55</td><td id="t-DGT">6</td><td id="t-total">61</td></tr></tfoot>
+        </table>
+        <p><span id="sin">3</span> más sin ubicar · <a href="https://obraseincidenciaszaragoza.es/data/incidencias.json">ver los datos (JSON) ↗</a></p>
+      </div>
+    </div>
+    </div>
+  </article>
+
+  <article class="feat" aria-labelledby="h-asoges">
+    <p class="pj">Proyecto 2/2 · propio · ZAC Zaragoza Activa</p>
+    <div class="info">
+      <h3 id="h-asoges">AsoGES</h3>
+      <p>Un CRM web para asociaciones: una aplicación de gestión para quien las dirige y un portal para cada socio, separadas como microservicios y empaquetadas con Docker. Una de las 30 ideas elegidas, entre 132, en el programa “Convierte tu idea en un negocio” de Zaragoza Activa (2021).</p>
+      <div class="chips"><span>PHP</span><span>Laravel</span><span>MySQL</span><span>Docker</span></div>
+      <div class="links"><a href="https://www.zaragoza.es/sede/servicio/noticia/301603">leer la noticia ↗</a></div>
+    </div>
+    <div class="vis">
+    <div class="code"><div class="bar"><span>docker-compose.yml</span><span>esquema</span></div>
+<pre class="rev" tabindex="0"><span class="ln" style="--i:0"><span class="c"># una app para quien gestiona, otra para cada socio</span></span>
+<span class="ln" style="--i:1"><span class="k">services</span>:</span>
+<span class="ln" style="--i:2">  <span class="k">gestion</span>:       { <span class="k">stack</span>: <span class="s">php · laravel</span> }</span>
+<span class="ln" style="--i:3">  <span class="k">portal_socio</span>:  { <span class="k">stack</span>: <span class="s">php · laravel</span> }</span>
+<span class="ln" style="--i:4">  <span class="k">db</span>:            { <span class="k">image</span>: <span class="s">mysql</span> }</span>
+<span class="ln" style="--i:5"> </span>
+<span class="ln" style="--i:6"><span class="c">$</span> docker compose up -d</span>
+<span class="ln" style="--i:7"><span class="y"> ✔</span> db            <span class="c">healthy</span></span>
+<span class="ln" style="--i:8"><span class="y"> ✔</span> gestion       <span class="c">up</span></span>
+<span class="ln" style="--i:9"><span class="y"> ✔</span> portal_socio  <span class="c">up</span></span></pre></div>
+    </div>
+  </article>
+
+  <p class="ph" id="h-repos">Más repositorios</p>
+  <ul class="repos" aria-labelledby="h-repos">
+    <li><a href="https://github.com/aabadmo4/router_watchdog"><span class="r">router_watchdog</span><span class="d">Un perro guardián para el router: detecta caídas de conexión y actúa solo.</span><span class="go">→</span></a></li>
+    <li><a href="https://github.com/aabadmo4/project_report"><span class="r">project_report</span><span class="d">Genera los informes de proyecto sin montarlos a mano.</span><span class="go">→</span></a></li>
+    <li><a href="https://github.com/TechECS/org-ci-workflows"><span class="r">org-ci-workflows</span><span class="d">Workflows de CI que se escriben una vez y usan todos los repos de TechECS.</span><span class="go">→</span></a></li>
+  </ul>
+</section>
+
+<section id="publicaciones" aria-labelledby="h-publicaciones">
+  <div class="sh"><span aria-hidden="true">02</span><h2 id="h-publicaciones">Publicaciones</h2></div>
+  <article class="post">
+    <p class="pm"><time datetime="2026-11-29">29.11.2026</time><span>LinkedIn</span></p>
+    <div>
+      <h3>¿Por qué mis proyectos personales y dashboards dejan de funcionar en España cada vez que rueda un balón?</h3>
+      <p class="res">Este fin de semana volví a encontrarme con timeouts y conexiones abortadas al intentar acceder a mis propios servicios. No era un fallo de mi código ni de mis servidores: era horario de fútbol.</p>
+      <details>
+        <summary>Leer el texto completo</summary>
+        <div class="txt">
+          <p>El problema de fondo es el choque frontal entre los bloqueos antipiratería por IP y cómo funciona hoy internet. Gran parte de la web descansa sobre redes CDN y anycast (como Cloudflare), donde miles de servicios y dominios sin relación entre sí comparten las mismas IPs edge por eficiencia, rendimiento y seguridad.</p>
+          <p>Cuando las operadoras aplican bloqueos indiscriminados a nivel de IP durante un partido, no están cerrando una puerta concreta: están dinamitando el edificio entero, cortando de golpe el acceso a todo lo que comparte esa ruta.</p>
+          <p>Mediciones independientes como las de OONI ya han documentado cientos de miles de dominios legítimos afectados por el bloqueo de direcciones compartidas en España.</p>
+          <p>Aquí es donde el problema deja de ser solo técnico para volverse filosófico y regulatorio: hablamos de la neutralidad de la red.</p>
+          <p>Internet nació bajo el principio end-to-end: una red tonta y neutral que transporta paquetes sin juzgar ni discriminar el origen, el destino o el contenido, dejando la inteligencia en los extremos. Cuando legitimamos que los proveedores de acceso filtren infraestructuras compartidas por daños colaterales “aceptables”, convertimos una utilidad pública abierta en una red condicionada por intereses privados de terceros.</p>
+          <p>Proteger los derechos audiovisuales es legítimo, pero la proporcionalidad es la base de cualquier sistema técnico y jurídico sano. Si para perseguir una emisión ilegal aceptamos dejar a oscuras a desarrolladores, APIs y proyectos independientes, estamos rompiendo el contrato fundamental de la red.</p>
+          <p>Para quien quiera revisar los datos técnicos y el marco regulatorio:</p>
+          <ul>
+            <li>Informe de OONI sobre el daño colateral de los bloqueos de IP en España: <a href="https://ooni.org/post/2026-laliga-collateral/">https://ooni.org/post/2026-laliga-collateral/</a></li>
+            <li>Monitor de bloqueos por operador y jornada deportiva: <a href="https://hayahora.futbol/">https://hayahora.futbol/</a></li>
+            <li>Marco sobre neutralidad de la red y derechos digitales: <a href="https://www.derechosdigitales.gob.es/es/novedades/sobre-el-epigrafe-xiii-derecho-a-la-neutralidad-de-internet">https://www.derechosdigitales.gob.es/es/novedades/sobre-el-epigrafe-xiii-derecho-a-la-neutralidad-de-internet</a></li>
+          </ul>
+          <p>¿Hasta qué punto es asumible sacrificar la estabilidad de las CDN y la neutralidad de la red como daño colateral?</p>
+        </div>
+      </details>
+      <div class="links"><a href="https://lnkd.in/p/eHG5yGPp">leer en LinkedIn ↗</a></div>
+      <ul class="tags" aria-label="Etiquetas"><li>#NeutralidadDeLaRed</li><li>#CDN</li><li>#Infraestructura</li><li>#ArquitecturaWeb</li><li>#Internet</li><li>#DesarrolloSoftware</li></ul>
+    </div>
+  </article>
+</section>
+
+<section id="lab" aria-labelledby="h-lab">
+  <div class="sh"><span aria-hidden="true">03</span><h2 id="h-lab">Laboratorio</h2></div>
+  <div class="about">
+    <p>Mi tiempo libre es un banco de pruebas. Aprendo por mi cuenta montando <b>empresas y estructuras ficticias</b>: <b>TechECS_EU</b>, con filiales como <b>SecureTech</b> y <b>NubezarTech</b>. Allí rompo y arreglo desarrollo de software, redes, entornos en la nube e híbridos, IoT y microcontroladores.</p>
+    <div class="code"><div class="bar"><span>techecs_eu/</span><span>ficticia · para pruebas</span></div>
+<pre class="rev" tabindex="0"><span class="ln" style="--i:0"><span class="y">techecs_eu/</span>  <span class="c"># organización ficticia</span></span>
+<span class="ln" style="--i:1">├── <span class="y">securetech/</span>      <span class="c"># filial · seguridad</span></span>
+<span class="ln" style="--i:2">├── <span class="y">nubezartech/</span>     <span class="c"># filial · informática</span></span>
+<span class="ln" style="--i:3">└── <span class="y">laboratorio/</span></span>
+<span class="ln" style="--i:4">    ├── <span class="s">desarrollo-software/</span>  <span class="c"># web, escritorio, CI</span></span>
+<span class="ln" style="--i:5">    ├── <span class="s">redes/</span>                <span class="c"># MikroTik, OpenWrt, VPN</span></span>
+<span class="ln" style="--i:6">    ├── <span class="s">nube-e-hibrido/</span>       <span class="c"># nube + servidores propios</span></span>
+<span class="ln" style="--i:7">    ├── <span class="s">iot/</span>                   <span class="c"># sensores y eventos</span></span>
+<span class="ln" style="--i:8">    └── <span class="s">microcontroladores/</span>   <span class="c"># firmware y placas</span></span></pre></div>
+  </div>
+</section>
+
+<section id="campo" aria-labelledby="h-campo">
+  <div class="sh"><span aria-hidden="true">04</span><h2 id="h-campo">Del campo al código</h2></div>
+  <div class="about">
+    <p>Mi trabajo es de campo: instalo, mantengo y resuelvo averías en <b>alarmas, CCTV, videoanalítica y control de accesos</b>, incluida la integración física de sistemas <b>Davantis</b> con centrales de intrusión. El código, las redes y el IoT son lo que aprendo en mi tiempo libre, por mi cuenta. Y sirven para algo: me hacen mejor técnico y me dejan construir lo que echo en falta.</p>
+    <div class="code"><div class="bar"><span>adan.js</span><span>solo lectura</span></div>
+<pre id="about" class="rev" tabindex="0"><span class="ln" style="--i:0"><span class="k">const</span> adan = {</span>
+<span class="ln" style="--i:1">  <span class="k">trabajo</span>: <span class="s">"técnico de sistemas electrónicos de seguridad"</span>,</span>
+<span class="ln" style="--i:2">  <span class="k">intrusion</span>: [<span class="s">"Risco"</span>, <span class="s">"Jablotron"</span>, <span class="s">"Vanderbilt SPC"</span>, <span class="s">"Honeywell Galaxy"</span>],</span>
+<span class="ln" style="--i:3">  <span class="k">cctv</span>: [<span class="s">"Dahua"</span>, <span class="s">"Hikvision"</span>, <span class="s">"ONVIF"</span>],</span>
+<span class="ln" style="--i:4">  <span class="k">videoanalitica</span>: [<span class="s">"Davantis"</span>],</span>
+<span class="ln" style="--i:5">  <span class="k">autodidacta</span>: {</span>
+<span class="ln" style="--i:6">    <span class="k">codigo</span>: [<span class="s">"C#"</span>, <span class="s">"PHP"</span>, <span class="s">"JS"</span>, <span class="s">"Laravel"</span>, <span class="s">"MySQL"</span>],</span>
+<span class="ln" style="--i:7">    <span class="k">redes</span>: [<span class="s">"MikroTik"</span>, <span class="s">"OpenWrt"</span>, <span class="s">"VPN"</span>, <span class="s">"Directorio Activo"</span>],</span>
+<span class="ln" style="--i:8">    <span class="k">automatiza</span>: <span class="s">"GitHub Actions"</span>,</span>
+<span class="ln" style="--i:9">  },</span>
+<span class="ln" style="--i:10">};</span></pre></div>
+  </div>
+</section>
+
+<section id="sistemas" aria-labelledby="h-sistemas">
+  <div class="sh"><span aria-hidden="true">05</span><h2 id="h-sistemas">Antes: sistemas corporativos</h2></div>
+  <div class="about">
+    <p>Entre 2018 y 2023 trabajé en puestos de <b>front y backoffice</b> en telecomunicaciones y emergencias, con CRM y ERP corporativos a diario. Acabé especializándome en ellos: cuando un compañero se atascaba con un procedimiento, <b>me preguntaba a mí</b> cómo resolverlo. Mi paso por la <b>banca</b>, en el departamento de tarjetas, TPV y fraude, añadió el uso especializado de <b>terminales host legacy bancarios</b>.</p>
+    <div class="code"><div class="bar"><span>sistemas.log</span><span>2018 → 2023</span></div>
+<pre class="rev" tabindex="0"><span class="ln" style="--i:0"><span class="c">$</span> git log --oneline sistemas/</span>
+<span class="ln" style="--i:1"><span class="y">Vodafone     </span><span class="f">Amdocs Smart Client  </span>altas, retención y contratación</span>
+<span class="ln" style="--i:2"><span class="y">Telefónica   </span><span class="f">CTC                  </span>atención y venta de alarmas</span>
+<span class="ln" style="--i:3"><span class="y">Schindler24  </span><span class="f">SAP                  </span>atrapamientos en ascensores</span>
+<span class="ln" style="--i:4"><span class="y">Tecalsa      </span><span class="f">central de alarmas   </span>intrusión en tiempo real</span>
+<span class="ln" style="--i:5"><span class="y">ProsegurAVOS </span><span class="f">terminal host legacy </span>tarjetas, TPV y fraude</span>
+<span class="ln" style="--i:6"> </span>
+<span class="ln" style="--i:7"><span class="c"># si dudabas de un procedimiento, preguntabas a Adan</span></span></pre></div>
+  </div>
+  <p class="sys">En <b>Schindler24</b> atendía las llamadas de personas atrapadas en ascensores y coordinaba a los técnicos de campo, las 24 horas y con SAP a diario. Esa mezcla de protocolo, presión y sistemas complejos es la que luego me llevó a las centrales de alarmas y a la seguridad electrónica.</p>
+</section>
+
+<section id="contacto" aria-labelledby="h-contacto">
+  <div class="sh"><span aria-hidden="true">06</span><h2 id="h-contacto">Contacto</h2></div>
+  <p class="contact">Escríbeme por <a href="https://www.linkedin.com/in/aabadmo">LinkedIn</a> o mira qué hay nuevo en <a href="https://github.com/aabadmo4">GitHub</a>.</p>
+  <div class="links"><a href="https://github.com/TechECS">TechECS ↗</a><a href="https://obraseincidenciaszaragoza.es/">Obras e Incidencias ZGZ ↗</a></div>
+</section>
+</main>
+
+<footer class="foot"><span>© 2026 Adan Nahir Abad M.</span><span>Hecho en Zaragoza</span></footer>
+</div>
+
+<script>
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+// los bloques de código entran línea a línea al hacerse visibles
+const io=reduce||!("IntersectionObserver" in window)?null:new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}}),{threshold:.3});
+document.querySelectorAll(".rev").forEach(el=>io?io.observe(el):el.classList.add("in"));
+// La tabla trae una instantánea real del JSON (30.11.2026). Si el navegador puede leerlo, se actualiza con datos en vivo.
+const DATA="https://obraseincidenciaszaragoza.es/data/incidencias.json";
+fetch(DATA,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+  const c={};
+  for(const i of d.incidencias){const t=i.tipo==="Corte"||i.tipo==="Obras"?i.tipo:"Otros";c[t]=c[t]||{};c[t][i.fuente]=(c[t][i.fuente]||0)+1}
+  const tot={Ayuntamiento:0,DGT:0};
+  document.querySelectorAll("#tabla tbody tr").forEach(tr=>{
+    let sum=0;
+    tr.querySelectorAll("td").forEach(td=>{
+      const f=td.dataset.f;
+      if(f==="total"){td.textContent=sum;return}
+      const v=(c[tr.dataset.tipo]&&c[tr.dataset.tipo][f])||0;
+      td.textContent=v;sum+=v;tot[f]+=v;
+    });
+  });
+  document.getElementById("t-Ayuntamiento").textContent=tot.Ayuntamiento;
+  document.getElementById("t-DGT").textContent=tot.DGT;
+  document.getElementById("t-total").textContent=tot.Ayuntamiento+tot.DGT;
+  if(typeof d.sin_ubicar==="number")document.getElementById("sin").textContent=d.sin_ubicar;
+  const t=document.getElementById("sync"),f=new Date(d.actualizado);
+  if(!isNaN(f)){t.dateTime=d.actualizado;t.textContent=new Intl.DateTimeFormat("es-ES",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Madrid"}).format(f)}
+}).catch(()=>{/* se mantiene la instantánea */});
+</script>
+</body>
+</html>

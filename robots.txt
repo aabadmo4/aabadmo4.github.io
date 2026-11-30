@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aabadmo4.github.io/sitemap.xml
