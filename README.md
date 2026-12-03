@@ -23,6 +23,7 @@ assets/
   og.png                    imagen al compartir en LinkedIn (1200×630)
 robots.txt
 sitemap.xml
+llms.txt                   resumen del sitio para modelos de lenguaje (https://llmstxt.org)
 .nojekyll                   evita que GitHub Pages procese el sitio con Jekyll
 .editorconfig
 ```

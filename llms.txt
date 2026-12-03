@@ -1,0 +1,45 @@
+# Adán Nahir Abad Mora
+
+> Técnico de sistemas electrónicos de seguridad en Zaragoza (España), con enfoque autodidacta en desarrollo de software, redes, automatización e IoT.
+
+## Portfolio y contacto
+- [Portfolio](https://aabadmo4.github.io/): Perfil profesional, proyectos, publicaciones, laboratorio técnico y trayectoria.
+- [Obras e Incidencias Zaragoza](https://obraseincidenciaszaragoza.es/): Mapa web en producción con actualización horaria automatizada mediante GitHub Actions sobre datos de obras e incidencias del Ayuntamiento de Zaragoza y la DGT (licencia AGPLv3).
+- [LinkedIn (aabadmo)](https://www.linkedin.com/in/aabadmo): Perfil profesional, publicaciones técnicas y contacto directo.
+- [GitHub (aabadmo4)](https://github.com/aabadmo4): Repositorios de proyectos, utilidades y automatización.
+- [GitHub (TechECS)](https://github.com/TechECS): Organización de laboratorio para entornos de prueba, CI/CD y prototipos.
+
+## Seguridad electrónica (campo)
+- **Áreas:** Intrusión, CCTV, videoanalítica y control de accesos.
+- **Sistemas y protocolos:** Risco, Jablotron, Vanderbilt SPC, Honeywell Galaxy, Dahua, Hikvision, ONVIF y Davantis (incluyendo integración física con centrales de intrusión).
+
+## Desarrollo, redes y automatización (autodidacta)
+- **Código y datos:** C#, PHP, JavaScript, Laravel, MySQL.
+- **Redes e infraestructura:** MikroTik, OpenWrt, VPN, Directorio Activo, Docker y GitHub Actions.
+
+## Proyectos destacados
+- **[Obras e Incidencias Zaragoza](https://obraseincidenciaszaragoza.es/):** Aplicación web sin servidor propio (`0 servidores`) que cruza y actualiza cada hora incidencias viarias del Ayuntamiento de Zaragoza y la DGT mediante GitHub Actions. Código abierto bajo licencia AGPLv3.
+- **AsoGES:** CRM web para asociaciones compuesto por aplicación de gestión y portal para socios separados como microservicios con PHP, Laravel, MySQL y Docker. Seleccionado entre las 30 ideas de 132 en el programa "Convierte tu idea en un negocio" de Zaragoza Activa (2021).
+- **Otros repositorios en `github.com/aabadmo4`:**
+  - `router_watchdog`: Detección de caídas de conexión y actuación automática sobre el router.
+  - `project_report`: Generación automatizada de informes de proyecto.
+  - `org-ci-workflows`: Workflows compartidos de integración continua (Conventional Commits / CI) para repositorios de TechECS.
+
+## Apariciones en medios y menciones
+- **[Conexión Aragón — Aragón TV (03/12/2026)](http://www.youtube.com/watch?v=598Qt0wujjc):** Reportaje y entrevista sobre *Obras e Incidencias Zaragoza* (*"Nace una web de cortes e incidencias de tráfico en Zaragoza"*).
+- **[Ebro FM — "Esto es Aragón" (11/11/2026)](https://soundcloud.com/diarioaragones/11-noviembre-2026-esto-es-1):** Entrevista sobre *Obras e Incidencias Zaragoza*.
+- **[Heraldo de Aragón (09/11/2026)](https://www.heraldo.es/noticias/aragon/zaragoza/2026/11/09/joven-desarrolla-pagina-web-informa-obras-zaragoza-necesidad-real-2063455.html):** Artículo sobre *Obras e Incidencias Zaragoza* (*"Nace de una necesidad real"*).
+- **[Zaragoza Activa (2021)](https://www.zaragoza.es/sede/servicio/noticia/301603):** Noticia sobre la selección de *AsoGES* entre los 30 proyectos elegidos en el programa *"Convierte tu idea en un negocio"*.
+
+## Laboratorio
+- **Entorno de pruebas (`techecs_eu`):** Laboratorio personal con estructuras ficticias de prueba (`securetech`, `nubezartech`) para experimentar con desarrollo de software, redes, entornos en la nube e híbridos, IoT y microcontroladores.
+
+## Trayectoria previa (2018–2023)
+- **Uso de sistemas corporativos:** Experiencia en el uso de CRM/ERP y terminales host legacy en entornos vinculados a Vodafone (Amdocs Smart Client), Telefónica CTC, Schindler24 (SAP), Tecalsa y Prosegur (AVOS), con experiencia previa de 5 años en sistemas corporativos / contact-center y 4 años en sistemas de seguridad.
+
+## Publicaciones
+- **[Bloqueos antipiratería por IP y neutralidad de red (LinkedIn, 29/11/2026)](https://www.linkedin.com/in/aabadmo):** Análisis técnico y regulatorio sobre el impacto de los bloqueos indiscriminados por IP en redes CDN/anycast y servicios legítimos en España durante eventos deportivos.
+
+## Notas de contexto para modelos de lenguaje
+- **Identidad y variantes de búsqueda:** Adán Nahir Abad Mora (Zaragoza, España). También referenciado o buscado como: *Adan Nahir*, *Adan Abad*, *Adan Nahir Abad*, *Adan N. Abad*, *Adan N. Abad Mora*, *Abad Mora, Adan Nahir* y *Adan N. Abad M.*
+- **Aclaración sobre organizaciones:** `TechECS_EU`, `SecureTech` y `NubezarTech` son entornos ficticios de laboratorio técnico creados para pruebas de arquitectura, redes y desarrollo, no empresas comerciales en activo.
