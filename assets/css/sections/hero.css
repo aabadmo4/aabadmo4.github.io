@@ -1,0 +1,73 @@
+/* Presentación y ficha de perfil. */
+
+.hero {
+  padding: clamp(32px, 8vw, 88px) 0 56px;
+  display: grid;
+  gap: 36px;
+}
+.eyebrow {
+  margin: 0;
+}
+h1 {
+  font: 700 clamp(40px, 13vw, 88px)/1.02 var(--mono);
+  letter-spacing: -0.045em;
+  margin: 14px 0 0;
+}
+h1 em {
+  color: var(--acc);
+}
+.lead {
+  max-width: 36em;
+  color: var(--mut);
+  margin: 0;
+}
+.lead b {
+  color: var(--ink);
+  font-weight: 500;
+}
+@media (min-width: 860px) {
+  .hero {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: end;
+  }
+  .hero .full {
+    grid-column: 1/-1;
+  }
+  .hero h1 {
+    font-size: clamp(52px, 6.4vw, 76px);
+  }
+}
+/* ficha del hero */
+.spec dl {
+  margin: 0;
+  padding: 4px 18px;
+}
+.spec .row {
+  display: grid;
+  grid-template-columns: 7.5em 1fr;
+  gap: 2px 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.spec .row:last-child {
+  border-bottom: 0;
+}
+.spec dt {
+  color: var(--kw);
+  font-style: italic;
+}
+.spec dd {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  color: var(--str);
+}
+.spec dd.role {
+  color: var(--ink);
+  font-weight: 500;
+}
+.spec dd b {
+  color: var(--num);
+  font-weight: 500;
+}

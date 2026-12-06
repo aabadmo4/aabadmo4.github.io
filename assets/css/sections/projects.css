@@ -1,0 +1,132 @@
+/* Proyectos destacados, repositorios y prensa. */
+
+/* proyectos: cada uno abre con su cabecera numerada */
+.feat {
+  display: grid;
+  gap: 22px 36px;
+  margin-top: 72px;
+}
+.feat:first-of-type {
+  margin-top: 0;
+}
+.pj {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+}
+.pj::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--acc);
+  opacity: 0.5;
+}
+@media (min-width: 860px) {
+  .feat {
+    grid-template-columns: 1.35fr 1fr;
+    align-items: center;
+  }
+  .feat .vis {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .feat .info {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+.feat h3 {
+  font: 500 clamp(22px, 3.4vw, 30px)/1.2 var(--mono);
+  letter-spacing: -0.02em;
+  margin: 10px 0 12px;
+}
+.feat p {
+  color: var(--mut);
+  margin: 0 0 18px;
+}
+.repos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.repos a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+.repos .r {
+  font-weight: 500;
+  color: var(--fn);
+  transition: transform 0.25s;
+}
+.repos .d {
+  grid-column: 1;
+  color: var(--mut);
+  font-size: 14px;
+}
+.repos .go {
+  grid-row: 1;
+  grid-column: 2;
+  color: var(--mut);
+  transition:
+    color 0.2s,
+    transform 0.25s;
+}
+.repos a:hover .r {
+  transform: translateX(6px);
+}
+.repos a:hover .go {
+  color: var(--acc);
+  transform: translateX(4px);
+}
+@media (min-width: 760px) {
+  .repos a {
+    grid-template-columns: 14em 1fr auto;
+  }
+  .repos .d {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .repos .go {
+    grid-column: 3;
+  }
+}
+.ph {
+  margin: 72px 0 12px;
+  font-weight: 400;
+}
+.mh {
+  margin: 28px 0 8px;
+}
+.press {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.press a {
+  display: block;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.5;
+  text-decoration: none;
+  color: var(--mut);
+  transition: color 0.2s;
+}
+.press a:hover,
+.press a:focus-visible {
+  color: var(--ink);
+}
+.pd {
+  display: block;
+  color: var(--fn);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  font-style: normal;
+}

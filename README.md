@@ -8,28 +8,44 @@ Sitio estático: HTML, CSS y módulos ES, sin build ni dependencias.
 
 ## Estructura
 
+En la raíz solo queda lo que GitHub Pages, los buscadores y los modelos de lenguaje esperan encontrar ahí.
+Todo lo demás vive en `assets/`, agrupado por tipo y, dentro, por función.
+
 ```
 index.html                  contenido de la página
-404.html                    página de error
+404.html                    página de error (estilos propios, autónoma)
+robots.txt · sitemap.xml    indexación
+llms.txt                    resumen del sitio para modelos de lenguaje (https://llmstxt.org)
+google….html                verificación de Search Console
+.nojekyll                   evita que GitHub Pages procese el sitio con Jekyll
 assets/
-  css/styles.css            estilos (variables de color al inicio)
+  css/                      se cargan en este orden desde index.html
+    tokens.css              colores y tipografía; claro u oscuro según el sistema
+    fonts.css               @font-face de Victor Mono
+    base.css                elementos, estructura general, accesibilidad
+    components.css          piezas reutilizables: ventana de código, enlaces, chips…
+    sections/               una hoja por sección de la página
+      hero.css · about.css · projects.css · incidents.css · posts.css · contact.css
   js/
     main.js                 punto de entrada: localiza los elementos y conecta los módulos
-    reveal.js               animación de los bloques de código
-    incidents-source.js     descarga y valida el JSON en vivo; instantánea de respaldo
-    incident-kinds.js       clasificación común de avisos (corte, obra, otro)
-    roads.js                vías con marcador y su posición en el esquema
-    incidents-map.js        mapa esquemático con los avisos por vía
-    incidents-table.js      tabla de incidencias por tipo y fuente
+    ui/
+      reveal.js             animación de los bloques de código
+    incidents/              widget de Obras e Incidencias
+      source.js             descarga y valida el JSON en vivo; instantánea de respaldo
+      kinds.js              clasificación común de avisos (corte, obra, otro)
+      roads.js              vías con marcador y su posición en el esquema
+      map.js                mapa esquemático con los avisos por vía
+      table.js              tabla de incidencias por tipo y fuente
   fonts/                    Victor Mono (OFL), alojada en local
-  favicon.svg
-  og.png                    imagen al compartir en LinkedIn (1200×630)
-robots.txt
-sitemap.xml
-llms.txt                   resumen del sitio para modelos de lenguaje (https://llmstxt.org)
-.nojekyll                   evita que GitHub Pages procese el sitio con Jekyll
-.editorconfig
+  img/
+    favicon.svg
+    og.png                  imagen al compartir en LinkedIn (1200×630)
 ```
+
+## Tema claro y oscuro
+
+No hay selector manual: la web sigue la preferencia del sistema (`prefers-color-scheme`).
+Los colores de ambos temas están en `assets/css/tokens.css`.
 
 ## Probar en local
 

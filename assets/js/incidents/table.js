@@ -1,6 +1,6 @@
 /** Tabla de incidencias por tipo y fuente, alimentada por el JSON de datos abiertos. */
 
-import { kindOf } from "./incident-kinds.js";
+import { kindOf } from "./kinds.js";
 
 const TOTAL = "total";
 

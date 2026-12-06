@@ -1,0 +1,33 @@
+/* Paleta y tipografía. El tema claro u oscuro lo decide el sistema del dispositivo. */
+
+:root {
+  --bg: #1e1e1e;
+  --bg2: #262626;
+  --ink: #ebdbb2;
+  --mut: #a89984;
+  --line: #363330;
+  --acc: #fb5245;
+  --str: #b8bb26;
+  --kw: #fb5245;
+  --num: #d3869b;
+  --fn: #fac149;
+  --ty: #8ec07c;
+  --mono: "Victor Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f6ecd6;
+    --bg2: #ede0c4;
+    --ink: #3c3228;
+    --mut: #6b5f55;
+    --line: #d5c4a1;
+    --acc: #9d0006;
+    --str: #79740e;
+    --kw: #9d0006;
+    --num: #8f3f71;
+    --fn: #b57614;
+    --ty: #427b58;
+    color-scheme: light;
+  }
+}

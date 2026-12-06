@@ -1,6 +1,6 @@
 /** Mapa esquemático de Zaragoza: cada vía principal muestra sus avisos activos. */
 
-import { KINDS, kindOf } from "./incident-kinds.js";
+import { KINDS, kindOf } from "./kinds.js";
 import { ROADS } from "./roads.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";

@@ -1,9 +1,9 @@
 /** Punto de entrada: localiza los elementos de la página y conecta cada módulo con ellos. */
 
-import { initReveal } from "./reveal.js";
-import { SNAPSHOT, fetchIncidents } from "./incidents-source.js";
-import { renderMap } from "./incidents-map.js";
-import { renderTable } from "./incidents-table.js";
+import { initReveal } from "./ui/reveal.js";
+import { SNAPSHOT, fetchIncidents } from "./incidents/source.js";
+import { renderMap } from "./incidents/map.js";
+import { renderTable } from "./incidents/table.js";
 
 const mapTargets = {
   markers: document.getElementById("mk"),
