@@ -1,0 +1,26 @@
+/** Los posts reales del repositorio son válidos: un error en un .md se detecta antes de publicar. */
+
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { test } from "node:test";
+import { injectPosts, parsePost, readPosts } from "../scripts/lib/posts.mjs";
+
+const POSTS_DIR = fileURLToPath(new URL("../posts/", import.meta.url));
+
+test("todos los posts de posts/ son válidos", async () => {
+  const posts = await readPosts(POSTS_DIR);
+  assert.ok(posts.length > 0, "no hay ningún post publicado");
+});
+
+test("la plantilla es un post válido (si alguien la copia, funciona)", async () => {
+  const source = await readFile(`${POSTS_DIR}_plantilla.md`, "utf8");
+  assert.doesNotThrow(() => parsePost("2026-01-01-plantilla.md", source.replace("https://…", "https://example.com")));
+});
+
+test("index.html tiene las marcas y recibe un artículo por post", async () => {
+  const html = await readFile(new URL("../site/index.html", import.meta.url), "utf8");
+  const posts = await readPosts(POSTS_DIR);
+  const built = injectPosts(html, posts);
+  assert.equal(built.match(/<article class="post"/g).length, posts.length);
+});

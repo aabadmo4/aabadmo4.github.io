@@ -5,13 +5,15 @@
   "description": "Portfolio estático. El único paso de build genera las publicaciones desde posts/*.md.",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "test": "node --test \"tests/**/*.test.mjs\"",
     "start": "npm run build && python3 -m http.server 8000 --directory site"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "devDependencies": {
     "gray-matter": "4.0.3",
+    "js-yaml": "5.5.0",
     "marked": "18.4.0"
   }
 }
