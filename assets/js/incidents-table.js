@@ -1,8 +1,8 @@
 /** Tabla de incidencias por tipo y fuente, alimentada por el JSON de datos abiertos. */
 
-const SOURCES = ["Ayuntamiento", "DGT"];
-const NAMED_TYPES = new Set(["Corte", "Obras"]);
-const OTHER_TYPE = "Otros";
+import { kindOf } from "./incident-kinds.js";
+
+const TOTAL = "total";
 
 const timeFormatter = new Intl.DateTimeFormat("es-ES", {
   dateStyle: "short",
@@ -10,56 +10,55 @@ const timeFormatter = new Intl.DateTimeFormat("es-ES", {
   timeZone: "Europe/Madrid",
 });
 
-const typeBucket = (tipo) => (NAMED_TYPES.has(tipo) ? tipo : OTHER_TYPE);
-
-/** Devuelve { tipo: { fuente: nº } } agrupando los tipos poco frecuentes en «Otros». */
-function countByTypeAndSource(incidents) {
+/** Devuelve { tipo: { fuente: nº } } con los tipos ya clasificados (corte, obra, otro). */
+export function countByKindAndSource(incidents) {
   const counts = {};
   for (const { tipo, fuente } of incidents) {
-    const bucket = (counts[typeBucket(tipo)] ??= {});
+    const bucket = (counts[kindOf(tipo)] ??= {});
     bucket[fuente] = (bucket[fuente] ?? 0) + 1;
   }
   return counts;
 }
 
-function renderRows(counts) {
-  const totals = Object.fromEntries(SOURCES.map((source) => [source, 0]));
+/** Rellena cada celda de tbody y devuelve los totales por columna. */
+function renderBody(tbody, counts) {
+  const columnTotals = {};
 
-  for (const row of document.querySelectorAll("#tabla tbody tr")) {
+  for (const row of tbody.rows) {
     let rowTotal = 0;
-    for (const cell of row.querySelectorAll("td")) {
-      const source = cell.dataset.f;
-      if (source === "total") {
-        cell.textContent = rowTotal;
-        continue;
-      }
-      const value = counts[row.dataset.tipo]?.[source] ?? 0;
+    for (const cell of row.querySelectorAll("td[data-source]")) {
+      const { source } = cell.dataset;
+      const value = source === TOTAL ? rowTotal : (counts[row.dataset.kind]?.[source] ?? 0);
       cell.textContent = value;
-      rowTotal += value;
-      totals[source] += value;
+      columnTotals[source] = (columnTotals[source] ?? 0) + value;
+      rowTotal += source === TOTAL ? 0 : value;
     }
   }
-  return totals;
+  return columnTotals;
 }
 
-function renderTotals(totals) {
-  for (const source of SOURCES) {
-    document.getElementById(`t-${source}`).textContent = totals[source];
+function renderFooter(tfoot, columnTotals) {
+  for (const cell of tfoot.querySelectorAll("td[data-source]")) {
+    cell.textContent = columnTotals[cell.dataset.source] ?? 0;
   }
-  const grandTotal = SOURCES.reduce((sum, source) => sum + totals[source], 0);
-  document.getElementById("t-total").textContent = grandTotal;
 }
 
-function renderTimestamp(isoDate) {
+function renderTimestamp(time, isoDate) {
   const date = new Date(isoDate);
   if (Number.isNaN(date.getTime())) return;
-  const time = document.getElementById("sync");
   time.dateTime = isoDate;
   time.textContent = timeFormatter.format(date);
 }
 
-export function renderTable({ incidencias, actualizado }) {
-  const totals = renderRows(countByTypeAndSource(incidencias));
-  renderTotals(totals);
-  renderTimestamp(actualizado);
+/**
+ * Actualiza la tabla con los datos en vivo. Las filas y columnas salen del propio HTML
+ * (data-kind en cada fila, data-source en cada celda), así que añadir una fuente
+ * no obliga a tocar este módulo.
+ * @param {{incidencias: object[], actualizado?: string}} data
+ * @param {{table: HTMLTableElement, timestamp: HTMLTimeElement}} targets
+ */
+export function renderTable({ incidencias, actualizado }, { table, timestamp }) {
+  const columnTotals = renderBody(table.tBodies[0], countByKindAndSource(incidencias));
+  renderFooter(table.tFoot, columnTotals);
+  renderTimestamp(timestamp, actualizado);
 }

@@ -14,8 +14,11 @@ index.html                  contenido de la página
 assets/
   css/styles.css            estilos (variables de color al inicio)
   js/
-    main.js                 punto de entrada
+    main.js                 punto de entrada: localiza los elementos y conecta los módulos
     reveal.js               animación de los bloques de código
+    incidents-source.js     descarga y valida el JSON en vivo; instantánea de respaldo
+    incident-kinds.js       clasificación común de avisos (corte, obra, otro)
+    roads.js                vías con marcador y su posición en el esquema
     incidents-map.js        mapa esquemático con los avisos por vía
     incidents-table.js      tabla de incidencias por tipo y fuente
   fonts/                    Victor Mono (OFL), alojada en local

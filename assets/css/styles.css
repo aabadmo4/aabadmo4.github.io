@@ -148,12 +148,18 @@ a {
   display: grid;
   gap: 36px;
 }
-.eyebrow {
+.eyebrow,
+.pj,
+.ph,
+.mh {
   font-size: 12px;
   color: var(--acc);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-style: italic;
+}
+.eyebrow {
+  margin: 0;
 }
 h1 {
   font: 700 clamp(40px, 13vw, 88px)/1.02 var(--mono);
@@ -262,11 +268,6 @@ h2 {
   align-items: center;
   gap: 14px;
   margin: 0;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-style: italic;
-  color: var(--acc);
 }
 .pj::after {
   content: "";
@@ -317,12 +318,23 @@ h2 {
   color: var(--mut);
   flex-wrap: wrap;
 }
+/* tipos de aviso: cada uno fija su color y lo usan puntos y marcadores */
+.is-corte {
+  --kind: var(--acc);
+}
+.is-obra {
+  --kind: var(--fn);
+}
+.is-otro {
+  --kind: var(--mut);
+}
 .dot {
   display: inline-block;
   width: 8px;
   height: 8px;
   border-radius: 50%;
   margin-right: 6px;
+  background: var(--kind);
 }
 .ring {
   stroke: var(--mut);
@@ -338,12 +350,6 @@ h2 {
   opacity: 0.28;
   stroke-linecap: round;
 }
-.hv {
-  stroke: var(--ty);
-  stroke-width: 2;
-  fill: none;
-  opacity: 0.28;
-}
 .pil {
   fill: var(--ink);
 }
@@ -358,32 +364,6 @@ h2 {
 .lbl.mk,
 .lbl.pl {
   fill: var(--ink);
-}
-.m1 {
-  fill: var(--acc);
-  color: var(--acc);
-}
-.m2 {
-  fill: var(--fn);
-  color: var(--fn);
-}
-.p {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: ping 2.6s ease-out infinite;
-}
-@keyframes ping {
-  from {
-    transform: scale(0.6);
-    opacity: 0.9;
-  }
-  to {
-    transform: scale(3);
-    opacity: 0;
-  }
 }
 .feat h3 {
   font: 500 clamp(22px, 3.4vw, 30px)/1.2 var(--mono);
@@ -463,19 +443,10 @@ a:focus-visible {
 }
 .ph {
   margin: 72px 0 12px;
-  font-size: 12px;
-  color: var(--acc);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-style: italic;
+  font-weight: 400;
 }
 .mh {
   margin: 28px 0 8px;
-  font-size: 12px;
-  color: var(--acc);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-style: italic;
 }
 .press {
   list-style: none;
@@ -547,14 +518,8 @@ a:focus-visible {
   font-style: italic;
   fill: var(--ty);
 }
-.kc {
-  fill: var(--acc);
-}
-.ko {
-  fill: var(--fn);
-}
-.kx {
-  fill: var(--mut);
+.marker {
+  fill: var(--kind);
 }
 .pu {
   fill: none;
@@ -612,12 +577,15 @@ a:focus-visible {
   color: var(--fn);
 }
 .chips {
+  list-style: none;
+  padding: 0;
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
   margin: 0 0 18px;
 }
-.chips span {
+.chips li,
+.tags li {
   border: 1px solid var(--line);
   border-radius: 3px;
   padding: 2px 9px;
@@ -866,13 +834,6 @@ a:focus-visible {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-}
-.tags li {
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  padding: 2px 9px;
-  font-size: 12px;
-  color: var(--ty);
 }
 @media (max-width: 560px) {
   .code {
