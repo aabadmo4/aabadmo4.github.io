@@ -1,0 +1,123 @@
+/* Elementos HTML, estructura general de la página, accesibilidad y movimiento reducido. */
+
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+  scroll-behavior: smooth;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.65 var(--mono);
+  font-variant-ligatures: common-ligatures contextual;
+  font-feature-settings: "calt", "liga";
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px);
+  background-size: 100% 32px;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+  z-index: -1;
+}
+a {
+  color: inherit;
+}
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 5vw, 40px);
+}
+a:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 3px;
+}
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  background: var(--acc);
+  color: var(--bg);
+  padding: 8px 14px;
+  border-radius: 3px;
+  z-index: 20;
+  text-decoration: none;
+}
+.skip:focus {
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+}
+.site {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 22px 0;
+  font-size: 13px;
+  color: var(--mut);
+}
+.site b {
+  color: var(--ink);
+  font-weight: 500;
+}
+.site a {
+  text-decoration: none;
+  margin-left: 18px;
+}
+.site a:hover {
+  color: var(--acc);
+}
+section {
+  padding: 56px 0;
+  border-top: 1px solid var(--line);
+}
+.sh {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  margin-bottom: 28px;
+}
+.sh span {
+  color: var(--acc);
+  font-size: 12px;
+}
+h2 {
+  font: 500 clamp(24px, 4vw, 38px)/1.1 var(--mono);
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.foot {
+  padding: 28px 0 40px;
+  color: var(--mut);
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto;
+  }
+}

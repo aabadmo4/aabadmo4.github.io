@@ -1,0 +1,17 @@
+{
+  "name": "aabadmo4.github.io",
+  "private": true,
+  "type": "module",
+  "description": "Portfolio estático. El único paso de build genera las publicaciones desde posts/*.md.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && python3 -m http.server 8000 --directory site"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "gray-matter": "4.0.3",
+    "marked": "18.4.0"
+  }
+}

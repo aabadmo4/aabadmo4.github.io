@@ -1,0 +1,31 @@
+/* Bloques de texto + código (laboratorio, trabajo, sistemas). */
+
+/* campo y código */
+.about {
+  display: grid;
+  gap: 28px;
+}
+@media (min-width: 860px) {
+  .about {
+    grid-template-columns: 1fr 1.3fr;
+    align-items: start;
+  }
+}
+.about p {
+  margin: 0;
+  color: var(--mut);
+  max-width: 30em;
+}
+.about p b {
+  color: var(--ink);
+  font-weight: 500;
+}
+.sys {
+  max-width: 46em;
+  margin: 28px 0 0;
+  color: var(--mut);
+}
+.sys b {
+  color: var(--ink);
+  font-weight: 500;
+}

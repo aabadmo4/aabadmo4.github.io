@@ -1,0 +1,11 @@
+/* Contacto. */
+
+.contact {
+  font: 500 clamp(20px, 3.4vw, 34px)/1.4 var(--mono);
+  letter-spacing: -0.02em;
+  margin: 0 0 18px;
+}
+.contact a {
+  text-decoration-color: var(--acc);
+  text-underline-offset: 6px;
+}
