@@ -1,5 +1,5 @@
 /**
- * Lógica de las publicaciones, sin efectos: leer y validar posts/*.md y generar su HTML.
+ * Lógica de las publicaciones: leer y validar posts/*.md y generar su HTML. No escribe nada.
  * scripts/build.mjs la usa para escribir los archivos y tests/posts.test.mjs para probarla.
  */
 
@@ -34,6 +34,7 @@ const indent = (html, spaces) =>
 /* ---------- lectura y validación ---------- */
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 /** Solo admite AAAA-MM-DD: «6/12/2026» se leería como 12 de junio. */
 export function toIsoDate(value, file) {
@@ -62,6 +63,9 @@ export function parsePost(file, source) {
     if (!data[field]) throw new Error(`${file}: falta «${field}» en la cabecera`);
   }
   const slug = file.replace(/\.md$/, "").replace(/^\d{4}-\d{2}-\d{2}-/, "");
+  if (!SLUG.test(slug)) {
+    throw new Error(`${file}: el nombre del archivo solo puede llevar minúsculas, números y guiones (AAAA-MM-DD-nombre-corto.md)`);
+  }
   return {
     file,
     slug,

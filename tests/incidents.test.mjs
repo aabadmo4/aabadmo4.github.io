@@ -1,6 +1,7 @@
 /** Widget de Obras e Incidencias: clasificación, recuento por vía y por fuente, y carga de datos. */
 
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { describe, test } from "node:test";
 import { KINDS, kindOf } from "../site/assets/js/incidents/kinds.js";
 import { tally } from "../site/assets/js/incidents/map.js";
@@ -19,10 +20,12 @@ describe("kindOf", () => {
 });
 
 describe("ROADS", () => {
-  test("cada vía tiene patrón, posición dentro del mapa y etiqueta", () => {
+  test("cada vía tiene patrón, posición dentro del mapa y etiqueta", async () => {
+    const html = await readFile(new URL("../site/index.html", import.meta.url), "utf8");
+    const [, , width, height] = html.match(/<svg[^>]*viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
     for (const road of ROADS) {
       assert.ok(road.pattern instanceof RegExp, road.label);
-      assert.ok(road.x >= 0 && road.x <= 440 && road.y >= 0 && road.y <= 300, `${road.label} fuera del mapa`);
+      assert.ok(road.x >= 0 && road.x <= width && road.y >= 0 && road.y <= height, `${road.label} fuera del mapa`);
       assert.ok(["start", "middle", "end"].includes(road.anchor), road.label);
     }
   });

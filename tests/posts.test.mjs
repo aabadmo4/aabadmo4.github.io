@@ -37,7 +37,14 @@ describe("parsePost: campos obligatorios", () => {
 
   test("el nombre corto sale del archivo, sin la fecha", () => {
     assert.equal(post().slug, "prueba");
+    assert.equal(parsePost("2026-12-06-mi-post-2.md", md(BASE)).slug, "mi-post-2");
   });
+
+  for (const bad of ["2026-12-06-Mi post.md", "2026-12-06-canción.md", "2026-12-06-MAYUS.md", "2026-12-06-a--b.md"]) {
+    test(`rechaza el nombre de archivo «${bad}»`, () => {
+      assert.throws(() => parsePost(bad, md(BASE)), /solo puede llevar minúsculas, números y guiones/);
+    });
+  }
 });
 
 describe("parsePost: fecha", () => {
