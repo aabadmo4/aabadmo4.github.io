@@ -15,8 +15,11 @@ Lo que se publica está entero en `site/`, que GitHub Actions sube tal cual a Pa
 ```
 posts/                        un .md por publicación (_plantilla.md como modelo)
 scripts/build.mjs             genera «Publicaciones» en site/index.html desde posts/
-.github/workflows/deploy.yml  build + publicación de site/ en cada push a main
-package.json                  dependencias del build (gray-matter, marked)
+scripts/lib/posts.mjs         lógica de los posts (validar y generar HTML), sin efectos
+tests/                        tests automáticos (node:test, sin dependencias)
+.github/workflows/deploy.yml  tests + build + publicación de site/ en cada push a main
+.github/workflows/tests.yml   tests en cada pull request
+package.json                  dependencias del build (gray-matter, js-yaml, marked)
 site/                         ← la web publicada
   index.html                  contenido de la página (la sección «Publicaciones» se genera)
   404.html                    página de error (estilos propios, autónoma)
@@ -70,9 +73,27 @@ npm start           # regenera las publicaciones y sirve site/ en http://localho
 
 Los módulos de JavaScript necesitan un servidor; no funcionan abriendo `index.html` con doble clic.
 
+## Tests
+
+```bash
+npm test
+```
+
+Usan el runner que trae Node (`node:test`). Comprueban:
+
+- **Posts** (`tests/posts.test.mjs`, `tests/content.test.mjs`): campos obligatorios, fechas solo en
+  formato AAAA-MM-DD, enlaces http(s), campos opcionales, orden, borradores, HTML generado y que
+  todos los posts reales de `posts/` son válidos.
+- **Obras e Incidencias** (`tests/incidents.test.mjs`): clasificación de avisos, recuento por vía y
+  por fuente, y carga del JSON en vivo con respuestas simuladas.
+- **Web** (`tests/site.test.mjs`): que existen todos los archivos que enlazan el HTML, el CSS y el JS;
+  id únicos, `aria-labelledby` válidos, sin estilos en línea, un solo `h1`, sitemap y robots.
+
+Se ejecutan en cada pull request y antes de cada publicación: si alguno falla, no se publica.
+
 ## Despliegue
 
-GitHub Actions (`.github/workflows/deploy.yml`) ejecuta `npm run build` y publica `site/`
+GitHub Actions (`.github/workflows/deploy.yml`) ejecuta `npm test` y `npm run build`, y publica `site/`
 en cada push a `main`. Nada fuera de `site/` llega a la web.
 
 Requisito, una sola vez: *Settings → Pages → Build and deployment → Source* = **GitHub Actions**.

@@ -1,4 +1,4 @@
-# Genera las publicaciones desde posts/*.md y publica la carpeta site/ en GitHub Pages.
+# Pasa los tests, genera las publicaciones desde posts/*.md y publica site/ en GitHub Pages.
 # Requiere: Settings → Pages → Build and deployment → Source: «GitHub Actions».
 name: Publicar la web
 
@@ -26,6 +26,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm test          # si falla un test, no se publica nada
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
