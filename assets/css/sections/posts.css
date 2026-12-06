@@ -1,6 +1,5 @@
 /* Publicaciones. */
 
-/* publicaciones */
 .post {
   display: grid;
   gap: 10px 28px;
@@ -9,6 +8,12 @@
   .post {
     grid-template-columns: 11em 1fr;
   }
+}
+/* a partir del segundo post, la misma línea divisoria que separa las secciones */
+.post + .post {
+  margin-top: 56px;
+  padding-top: 56px;
+  border-top: 1px solid var(--line);
 }
 .pm {
   margin: 0;
