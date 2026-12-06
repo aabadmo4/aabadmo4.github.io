@@ -54,7 +54,7 @@ function parsePost(file, source) {
     slug,
     title: data.titulo,
     date: toIsoDate(data.fecha, file),
-    platform: data.plataforma ?? "LinkedIn",
+    platform: data.plataforma,
     url: data.enlace,
     summary: data.resumen,
     tags: data.etiquetas ?? [],
@@ -83,9 +83,10 @@ const displayDate = (iso) => iso.split("-").reverse().join(".");
 
 function renderPost(post) {
   const id = `h-post-${post.slug}`;
+  const platformTag = post.platform ? `<span>${escapeHtml(post.platform)}</span>` : "";
   const lines = [
     `<article class="post" aria-labelledby="${id}">`,
-    `  <p class="pm"><time datetime="${post.date}">${displayDate(post.date)}</time><span>${escapeHtml(post.platform)}</span></p>`,
+    `  <p class="pm"><time datetime="${post.date}">${displayDate(post.date)}</time>${platformTag}</p>`,
     `  <div>`,
     `    <h3 id="${id}">${escapeHtml(post.title)}</h3>`,
     `    <p class="res">${escapeHtml(post.summary)}</p>`,
@@ -101,7 +102,7 @@ function renderPost(post) {
     );
   }
   if (post.url) {
-    const label = `leer en ${escapeHtml(post.platform)} ↗`;
+    const label = post.platform ? `leer en ${escapeHtml(post.platform)} ↗` : "leer el original ↗";
     lines.push(`    <div class="links"><a href="${escapeHtml(post.url)}">${label}</a></div>`);
   }
   if (post.tags.length) {
