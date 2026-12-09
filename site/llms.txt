@@ -26,7 +26,7 @@
   - `org-ci-workflows`: Workflows compartidos de integración continua (Conventional Commits / CI) para repositorios de TechECS.
 
 ## Apariciones en medios y menciones
-- **[Conexión Aragón — Aragón TV (03/12/2026)](http://www.youtube.com/watch?v=598Qt0wujjc):** Reportaje y entrevista sobre *Obras e Incidencias Zaragoza* (*"Nace una web de cortes e incidencias de tráfico en Zaragoza"*).
+- **[Conexión Aragón — Aragón TV (03/12/2026)](https://youtu.be/598Qt0wujjc):** Reportaje y entrevista sobre *Obras e Incidencias Zaragoza* (*"Nace una web de cortes e incidencias de tráfico en Zaragoza"*).
 - **[Ebro FM — "Esto es Aragón" (11/11/2026)](https://soundcloud.com/diarioaragones/11-noviembre-2026-esto-es-1):** Entrevista sobre *Obras e Incidencias Zaragoza*.
 - **[Heraldo de Aragón (09/11/2026)](https://www.heraldo.es/noticias/aragon/zaragoza/2026/11/09/joven-desarrolla-pagina-web-informa-obras-zaragoza-necesidad-real-2063455.html):** Artículo sobre *Obras e Incidencias Zaragoza* (*"Nace de una necesidad real"*).
 - **[Zaragoza Activa (2021)](https://www.zaragoza.es/sede/servicio/noticia/301603):** Noticia sobre la selección de *AsoGES* entre los 30 proyectos elegidos en el programa *"Convierte tu idea en un negocio"*.
