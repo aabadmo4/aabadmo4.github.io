@@ -2,7 +2,7 @@
 titulo: Obras e Incidencias Zaragoza
 orden: 1
 estado: principal · en producción
-visual: mapa-incidencias
+visual: panel-incidencias
 cifras:
   - { valor: cada hora, etiqueta: actualización }
   - { valor: "0", etiqueta: servidores }

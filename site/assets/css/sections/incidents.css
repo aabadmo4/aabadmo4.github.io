@@ -1,12 +1,13 @@
-/* Widget de Obras e Incidencias: mapa esquemático, avisos y tabla. Va después de projects.css (sobrescribe «.feat p»). */
+/* Panel de Obras e Incidencias: cifras por tipo, calles con más avisos y fuente de los datos.
+   Va después de projects.css (sobrescribe «.feat p»). */
 
-.map {
+.panel {
   background: var(--bg2);
   border: 1px solid var(--line);
   border-radius: 4px;
   overflow: hidden;
 }
-.map .bar {
+.panel .bar {
   display: flex;
   justify-content: space-between;
   gap: 10px;
@@ -15,96 +16,208 @@
   color: var(--mut);
   font-size: 11px;
 }
-.map .bar span:first-child {
+.panel .bar span:first-child {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.map .bar span:last-child {
+.panel .bar span:last-child {
   white-space: nowrap;
 }
-.map svg {
-  display: block;
-  width: 100%;
-  height: auto;
+
+/* un solo bloque a la vez, según data-estado (cargando · listo · error) */
+.panel [data-when] {
+  display: none;
 }
-.map .leg {
-  display: flex;
-  gap: 16px;
-  padding: 8px 14px;
+.panel[data-estado="cargando"] [data-when="cargando"],
+.panel[data-estado="error"] [data-when="error"],
+.panel[data-estado="listo"] [data-when="listo"] {
+  display: block;
+}
+.panel .estado {
+  margin: 0;
+  padding: 28px 14px;
+  font-size: 12px;
+  color: var(--mut);
+}
+.panel .estado a {
+  color: var(--ink);
+  text-decoration-color: var(--acc);
+  text-underline-offset: 3px;
+}
+
+.panel .intro {
+  margin: 0;
+  padding: 14px 14px 4px;
+  font-size: 12px;
+  color: var(--mut);
+}
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 8px 14px 14px;
+}
+.cifras > div {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 10px 12px;
+}
+.cifras dt {
+  font-size: 11px;
+  color: var(--mut);
+}
+.cifras dd {
+  margin: 4px 0 0;
+  font: 500 clamp(24px, 6vw, 32px)/1 var(--mono);
+  color: var(--kind);
+  font-variant-numeric: tabular-nums;
+}
+
+.panel .mh2 {
+  margin: 0;
+  padding: 12px 14px 6px;
   border-top: 1px solid var(--line);
   font-size: 11px;
   color: var(--mut);
-  flex-wrap: wrap;
 }
-.ring {
+.vias {
+  list-style: none;
+  margin: 0;
+  padding: 0 14px 10px;
+  font-size: 12px;
+}
+.vias li {
+  display: grid;
+  grid-template-columns: minmax(0, 15em) 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+}
+.vias .nombre {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.vias .barra {
+  display: flex;
+  width: calc(var(--w) * 100%);
+  min-width: 8px;
+  height: 8px;
+  gap: 2px;
+}
+.vias .barra span {
+  flex: var(--n) 0 0;
+  min-width: 3px;
+  background: var(--kind);
+  border-radius: 2px;
+}
+.vias .detalle {
+  font-weight: 400;
+  color: var(--mut);
+  text-align: right;
+}
+@media (max-width: 520px) {
+  .vias li {
+    grid-template-columns: 1fr auto;
+  }
+  .vias .barra {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+.panel .fuente {
+  margin: 0;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--mut);
+}
+.panel .fuente b {
+  color: var(--ink);
+  font-weight: 500;
+}
+.panel .fuente a {
+  text-decoration-color: var(--acc);
+  text-underline-offset: 3px;
+}
+
+/* esquema de Zaragoza */
+.esquema {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0 14px;
+  box-sizing: border-box;
+}
+.esquema .rio {
+  stroke: var(--ty);
+  stroke-width: 7;
+  fill: none;
+  opacity: 0.3;
+  stroke-linecap: round;
+}
+.esquema .z40 {
   stroke: var(--mut);
   stroke-width: 1.2;
   fill: none;
   stroke-dasharray: 5 4;
-  opacity: 0.55;
+  opacity: 0.5;
 }
-.rv {
-  stroke: var(--ty);
-  stroke-width: 7;
-  fill: none;
-  opacity: 0.28;
-  stroke-linecap: round;
-}
-.pil {
-  fill: var(--ink);
-}
-.lbl {
-  font: 400 10px var(--mono);
-  fill: var(--mut);
-  paint-order: stroke;
-  stroke: var(--bg2);
-  stroke-width: 3px;
-  stroke-linejoin: round;
-}
-.lbl.mk,
-.lbl.pl {
-  fill: var(--ink);
-}
-.z30 {
+.esquema .z30 {
   stroke: var(--mut);
-  stroke-width: 1.4;
+  stroke-width: 1.6;
   fill: none;
   opacity: 0.6;
 }
-.rd {
+.esquema .via {
   stroke: var(--mut);
-  stroke-width: 1.8;
+  stroke-width: 1.6;
   fill: none;
   stroke-linecap: round;
-  opacity: 0.75;
+  opacity: 0.55;
 }
-.rd.au {
+.esquema .via.au {
   stroke: var(--ink);
   stroke-width: 3;
-  opacity: 0.5;
+  opacity: 0.35;
 }
-.rl {
-  font: 400 9px var(--mono);
+.esquema .centro {
+  fill: var(--ink);
+}
+.esquema .ref,
+.esquema .lbl {
+  font: 400 12px var(--mono);
   fill: var(--mut);
-  letter-spacing: 0.03em;
   paint-order: stroke;
   stroke: var(--bg2);
   stroke-width: 3px;
   stroke-linejoin: round;
 }
-.rl.au {
+.esquema .ref.au {
   fill: var(--ink);
 }
-.eb {
+.esquema .rio-t {
   font-style: italic;
   fill: var(--ty);
 }
-.marker {
+.esquema .lbl {
+  font-weight: 500;
+  font-size: 13px;
+  fill: var(--ink);
+}
+.esquema .marker {
   fill: var(--kind);
 }
-.pu {
+.esquema .num {
+  font: 700 12px var(--mono);
+  fill: var(--bg2);
+}
+.esquema .pu {
   fill: none;
   stroke: var(--acc);
   stroke-width: 1.5;
@@ -114,77 +227,20 @@
 }
 @keyframes pg {
   from {
-    transform: scale(0.7);
+    transform: scale(0.8);
     opacity: 0.9;
   }
   to {
-    transform: scale(3);
+    transform: scale(2.6);
     opacity: 0;
   }
 }
-.avisos {
-  list-style: none;
-  margin: 0;
-  padding: 10px 14px;
-  border-top: 1px solid var(--line);
+.panel .leg {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 18px;
-  font-size: 12px;
-  color: var(--mut);
-}
-.avisos b {
-  color: var(--ink);
-  font-weight: 500;
-}
-/* tabla de incidencias */
-.tabla {
-  border-top: 1px solid var(--line);
-  padding: 12px 14px 8px;
-}
-.tabla table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12px;
-}
-.tabla caption {
-  text-align: left;
-  color: var(--mut);
-  padding-bottom: 6px;
-}
-.tabla th,
-.tabla td {
-  padding: 6px 0;
-  text-align: right;
-  border-bottom: 1px solid var(--line);
-  font-weight: 400;
-}
-.tabla th:first-child {
-  text-align: left;
-}
-.tabla thead th {
-  color: var(--mut);
-  font-size: 11px;
-}
-.tabla tbody th {
-  color: var(--ink);
-}
-.tabla td {
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-}
-.tabla tfoot th,
-.tabla tfoot td {
-  color: var(--fn);
-  border-bottom: 0;
-  font-weight: 500;
-}
-.tabla p {
-  margin: 8px 0 4px;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 4px 14px 12px;
   font-size: 11px;
   color: var(--mut);
-}
-.tabla p a {
-  text-decoration-color: var(--acc);
-  text-underline-offset: 3px;
 }
