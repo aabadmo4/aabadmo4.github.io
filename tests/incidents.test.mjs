@@ -4,10 +4,12 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { describe, test } from "node:test";
 import { KINDS, kindOf } from "../site/assets/js/incidents/kinds.js";
-import { tally } from "../site/assets/js/incidents/map.js";
 import { ROADS } from "../site/assets/js/incidents/roads.js";
-import { SNAPSHOT, fetchIncidents } from "../site/assets/js/incidents/source.js";
-import { countByKindAndSource } from "../site/assets/js/incidents/table.js";
+import * as source from "../site/assets/js/incidents/source.js";
+import { TOP, quantity, tally } from "../site/assets/js/incidents/streets.js";
+import { countByKind, countBySource } from "../site/assets/js/incidents/summary.js";
+
+const { fetchIncidents } = source;
 
 describe("kindOf", () => {
   test("corte y obras se reconocen; todo lo demás es «otro»", () => {
@@ -20,13 +22,10 @@ describe("kindOf", () => {
 });
 
 describe("ROADS", () => {
-  test("cada vía tiene patrón, posición dentro del mapa y etiqueta", async () => {
-    const html = await readFile(new URL("../site/index.html", import.meta.url), "utf8");
-    const [, , width, height] = html.match(/<svg[^>]*viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
+  test("cada vía tiene patrón y etiqueta", () => {
     for (const road of ROADS) {
       assert.ok(road.pattern instanceof RegExp, road.label);
-      assert.ok(road.x >= 0 && road.x <= width && road.y >= 0 && road.y <= height, `${road.label} fuera del mapa`);
-      assert.ok(["start", "middle", "end"].includes(road.anchor), road.label);
+      assert.ok(road.label && typeof road.label === "string");
     }
   });
 
@@ -37,11 +36,11 @@ describe("ROADS", () => {
 });
 
 describe("tally", () => {
-  const counts = (result, label) => result.active.find((r) => r.label === label)?.counts;
+  const counts = (result, label) => result.find((r) => r.label === label)?.counts;
 
   test("reconoce la vía aunque cambien tildes y mayúsculas", () => {
     const result = tally([{ nombre: "PASEO DE MARIA AGUSTÍN", tipo: "Obras" }]);
-    assert.deepEqual(counts(result, "Mª Agustín"), { corte: 0, obra: 1, otro: 0 });
+    assert.deepEqual(counts(result, "Paseo María Agustín"), { corte: 0, obra: 1, otro: 0 });
   });
 
   test("si el nombre no encaja, busca en el título", () => {
@@ -49,10 +48,8 @@ describe("tally", () => {
     assert.equal(counts(result, "Z-30").corte, 1);
   });
 
-  test("los avisos sin vía conocida se cuentan aparte", () => {
-    const result = tally([{ nombre: "Calle Inventada", tipo: "Corte" }, { tipo: "Obras" }]);
-    assert.equal(result.active.length, 0);
-    assert.equal(result.elsewhere, 2);
+  test("los avisos sin calle conocida no salen en la lista", () => {
+    assert.deepEqual(tally([{ nombre: "Calle Inventada", tipo: "Corte" }, { tipo: "Obras" }]), []);
   });
 
   test("ordena por cortes, luego obras, luego total", () => {
@@ -64,7 +61,7 @@ describe("tally", () => {
       { nombre: "Ronda Norte", tipo: "Evento" },
       { nombre: "Ronda Norte", tipo: "Evento" },
     ]);
-    assert.deepEqual(result.active.map((r) => r.label), ["Av. Valencia", "Coso", "R. Norte"]);
+    assert.deepEqual(result.map((r) => r.label), ["Avenida de Valencia", "Coso", "Ronda Norte"]);
   });
 
   test("no modifica el catálogo de vías", () => {
@@ -72,28 +69,55 @@ describe("tally", () => {
     assert.equal("counts" in ROADS[0], false);
   });
 
-  test("la instantánea coincide con la tabla del HTML: 6 cortes y 2 obras", () => {
-    const result = tally(SNAPSHOT);
-    const sum = (kind) => result.active.reduce((n, r) => n + r.counts[kind], 0);
-    assert.equal(sum("corte"), 6);
-    assert.equal(sum("obra"), 2);
-    assert.equal(result.elsewhere, 0);
+  test("el panel enseña pocas calles y con el texto en singular o plural", () => {
+    assert.ok(TOP >= 3 && TOP <= 10);
+    assert.equal(quantity(1, "corte"), "1 corte");
+    assert.equal(quantity(2, "obra"), "2 obras");
+    assert.equal(quantity(1, "otro"), "1 otro aviso");
   });
 });
 
-describe("countByKindAndSource", () => {
-  test("agrupa por tipo clasificado y por fuente", () => {
-    const result = countByKindAndSource([
-      { tipo: "Corte", fuente: "DGT" },
-      { tipo: "Corte", fuente: "DGT" },
-      { tipo: "Corte", fuente: "Ayuntamiento" },
-      { tipo: "Evento", fuente: "Ayuntamiento" },
-      { tipo: "Otros", fuente: "Ayuntamiento" },
-    ]);
-    assert.deepEqual(result, {
-      corte: { DGT: 2, Ayuntamiento: 1 },
-      otro: { Ayuntamiento: 2 },
-    });
+describe("recuentos del panel", () => {
+  const incidents = [
+    { tipo: "Corte", fuente: "DGT" },
+    { tipo: "Corte", fuente: "DGT" },
+    { tipo: "Corte", fuente: "Ayuntamiento" },
+    { tipo: "Evento", fuente: "Ayuntamiento" },
+    { tipo: "Otros", fuente: "Ayuntamiento" },
+  ];
+
+  test("por tipo clasificado", () => {
+    assert.deepEqual(countByKind(incidents), { corte: 3, otro: 2 });
+  });
+
+  test("por fuente", () => {
+    assert.deepEqual(countBySource(incidents), { DGT: 2, Ayuntamiento: 3 });
+  });
+});
+
+describe("panel en index.html", () => {
+  const read = () => readFile(new URL("../site/index.html", import.meta.url), "utf8");
+
+  test("tiene los elementos que usa main.js y una cifra por cada tipo", async () => {
+    const html = await read();
+    for (const id of ["panel", "vias", "sync"]) assert.match(html, new RegExp(`id="${id}"`), id);
+    for (const kind of KINDS) assert.match(html, new RegExp(`data-kind="${kind}"`), kind);
+    for (const state of ["cargando", "error", "listo"]) assert.match(html, new RegExp(`data-when="${state}"`), state);
+  });
+
+  test("el HTML no trae cifras escritas a mano que se queden viejas", async () => {
+    const html = await read();
+    assert.match(html, /data-kind="corte">0</);
+    assert.doesNotMatch(html, /instantánea|snapshot/i);
+    assert.equal("SNAPSHOT" in source, false);
+  });
+
+  test("nunca se muestra el recuento de avisos «sin ubicar» ni «en otras calles»", async () => {
+    const files = ["index.html", "assets/js/incidents/streets.js", "assets/js/incidents/summary.js", "assets/js/main.js"];
+    for (const file of files) {
+      const text = file === "index.html" ? await read() : await readFile(new URL(`../site/${file}`, import.meta.url), "utf8");
+      assert.doesNotMatch(text, /sin ubicar|otras calles/i, file);
+    }
   });
 });
 

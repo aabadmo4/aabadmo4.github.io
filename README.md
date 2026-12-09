@@ -43,11 +43,11 @@ site/                         ← la web publicada
       main.js                 punto de entrada: localiza los elementos y conecta los módulos
       ui/reveal.js            animación de los bloques de código
       incidents/              widget de Obras e Incidencias
-        source.js             descarga y valida el JSON en vivo; instantánea de respaldo
+        source.js             descarga y valida el JSON en vivo
         kinds.js              clasificación común de avisos (corte, obra, otro)
-        roads.js              vías con marcador y su posición en el esquema
-        map.js                mapa esquemático con los avisos por vía
-        table.js              tabla de incidencias por tipo y fuente
+        roads.js              calles que se reconocen (patrón y etiqueta)
+        streets.js            calles con más avisos, con una barra por tipo
+        summary.js            cifras por tipo y por fuente, y hora de los datos
     fonts/                    Victor Mono (OFL), alojada en local
     img/
       favicon.svg
@@ -104,8 +104,8 @@ Usan el runner que trae Node (`node:test`). Comprueban:
 - **Posts** (`tests/posts.test.mjs`, `tests/content.test.mjs`): campos obligatorios, fechas solo en
   formato AAAA-MM-DD, enlaces http(s), campos opcionales, orden, borradores, HTML generado y que
   todos los posts y proyectos reales son válidos y `index.html` está al día con ellos.
-- **Obras e Incidencias** (`tests/incidents.test.mjs`): clasificación de avisos, recuento por vía y
-  por fuente, y carga del JSON en vivo con respuestas simuladas.
+- **Obras e Incidencias** (`tests/incidents.test.mjs`): clasificación de avisos, recuento por calle
+  y por fuente, el panel del HTML y carga del JSON en vivo con respuestas simuladas.
 - **Web** (`tests/site.test.mjs`): que existen todos los archivos que enlazan el HTML, el CSS y el JS;
   id únicos, `aria-labelledby` válidos, sin estilos en línea, un solo `h1`, sitemap y robots.
 
@@ -120,8 +120,9 @@ Requisito, una sola vez: *Settings → Pages → Build and deployment → Source
 
 ## Datos en vivo
 
-La tabla y el mapa de Obras e Incidencias parten de una instantánea y se actualizan con
-`https://obraseincidenciaszaragoza.es/data/incidencias.json`. Si el navegador no puede leerlo, se queda la instantánea.
+El panel de Obras e Incidencias se rellena al cargar la página con
+`https://obraseincidenciaszaragoza.es/data/incidencias.json`. No hay cifras guardadas en el HTML, porque se
+quedarían viejas: mientras llegan los datos se ve «Cargando…» y, si no se pueden leer, un aviso con el enlace a la web.
 
 ## Créditos
 

@@ -1,0 +1,19 @@
+    <div class="panel" id="panel" data-estado="error">
+      <div class="bar"><span>obraseincidenciaszaragoza.es</span><span>datos en vivo</span></div>
+      <p class="estado" data-when="cargando" role="status">Cargando los avisos de hoy…</p>
+      <p class="estado" data-when="error">Los avisos de hoy no están disponibles aquí ahora mismo. <a href="https://obraseincidenciaszaragoza.es/">Míralos en la web ↗</a></p>
+      <div data-when="listo">
+        <p class="intro">Avisos activos ahora mismo en Zaragoza</p>
+        <dl class="cifras">
+          <div class="is-corte"><dt><span class="dot" aria-hidden="true"></span>cortes</dt><dd data-kind="corte">0</dd></div>
+          <div class="is-obra"><dt><span class="dot" aria-hidden="true"></span>obras</dt><dd data-kind="obra">0</dd></div>
+          <div class="is-otro"><dt><span class="dot" aria-hidden="true"></span>otros</dt><dd data-kind="otro">0</dd></div>
+        </dl>
+        <p class="mh2" id="h-vias">Calles con más avisos</p>
+        <ol class="vias" id="vias" aria-labelledby="h-vias"></ol>
+        <p class="fuente">
+          Datos del <time id="sync">–</time> · Ayuntamiento <b data-source="Ayuntamiento">0</b> · DGT <b data-source="DGT">0</b> ·
+          <a href="https://obraseincidenciaszaragoza.es/data/incidencias.json">ver los datos (JSON) ↗</a>
+        </p>
+      </div>
+    </div>

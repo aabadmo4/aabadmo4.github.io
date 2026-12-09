@@ -1,31 +1,31 @@
 /** Punto de entrada: localiza los elementos de la página y conecta cada módulo con ellos. */
 
 import { initReveal } from "./ui/reveal.js";
-import { SNAPSHOT, fetchIncidents } from "./incidents/source.js";
-import { renderMap } from "./incidents/map.js";
-import { renderTable } from "./incidents/table.js";
+import { fetchIncidents } from "./incidents/source.js";
+import { renderStreets } from "./incidents/streets.js";
+import { renderSummary } from "./incidents/summary.js";
 
-const mapTargets = {
-  markers: document.getElementById("mk"),
-  summary: document.getElementById("avisos"),
-};
-const tableTargets = {
-  table: document.querySelector("#tabla table"),
-  timestamp: document.getElementById("sync"),
+const panel = document.getElementById("panel");
+
+/** El panel enseña uno de sus bloques según `data-estado`: cargando, listo o error. */
+const setState = (state) => {
+  if (panel) panel.dataset.estado = state;
 };
 
-/** Sustituye la instantánea por los datos en vivo. Si falla, la instantánea se queda. */
 async function loadLiveData() {
+  if (!panel) return;
+  setState("cargando");
   try {
     const data = await fetchIncidents();
-    renderMap(data.incidencias, mapTargets);
-    renderTable(data, tableTargets);
+    renderSummary(data, { root: panel, timestamp: document.getElementById("sync") });
+    renderStreets(data.incidencias, { list: document.getElementById("vias") });
+    setState("listo");
   } catch (error) {
-    // Sin conexión, sin permiso CORS o JSON inesperado: se mantiene la instantánea.
-    console.info("Obras e Incidencias: se muestra la instantánea.", error);
+    // Sin conexión, sin permiso CORS o JSON inesperado: se avisa y se enlaza a la web.
+    console.info("Obras e Incidencias: no se pudieron cargar los datos.", error);
+    setState("error");
   }
 }
 
 initReveal();
-renderMap(SNAPSHOT, mapTargets);
 loadLiveData();

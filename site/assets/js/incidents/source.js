@@ -1,20 +1,8 @@
-/** Origen de los datos de Obras e Incidencias: JSON abierto en vivo e instantánea de respaldo. */
+/** Origen de los datos de Obras e Incidencias: JSON abierto en vivo. No hay copia de respaldo: unas cifras viejas engañarían. */
 
 export const DATA_URL = "https://obraseincidenciaszaragoza.es/data/incidencias.json";
 
 const TIMEOUT_MS = 8000;
-
-/**
- * Instantánea del 30.11.2026, coherente con la tabla que ya trae el HTML.
- * Se pinta al cargar para que el mapa nunca aparezca vacío.
- */
-export const SNAPSHOT = Object.freeze([
-  ...Array(3).fill({ nombre: "Calle Pedro Cerbuna", tipo: "Corte" }),
-  ...Array(2).fill({ nombre: "Avenida de Valencia", tipo: "Corte" }),
-  { nombre: "Coso", tipo: "Corte" },
-  { nombre: "Ronda de la Hispanidad", tipo: "Obras" },
-  { nombre: "Paseo de María Agustín", tipo: "Obras" },
-]);
 
 const isValid = (data) =>
   Array.isArray(data?.incidencias) &&
