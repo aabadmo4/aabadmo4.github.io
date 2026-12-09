@@ -1,0 +1,13 @@
+# «Más repositorios»: una entrada por repositorio, en el orden en que salen en la web.
+# Para añadir uno, copia un bloque. Campos: nombre, descripcion, url (https://…).
+- nombre: router_watchdog
+  descripcion: "Un perro guardián para el router: detecta caídas de conexión y actúa solo."
+  url: https://github.com/aabadmo4/router_watchdog
+
+- nombre: project_report
+  descripcion: Genera los informes de proyecto sin montarlos a mano.
+  url: https://github.com/aabadmo4/project_report
+
+- nombre: org-ci-workflows
+  descripcion: Workflows de CI que se escriben una vez y usan todos los repos de TechECS.
+  url: https://github.com/TechECS/org-ci-workflows

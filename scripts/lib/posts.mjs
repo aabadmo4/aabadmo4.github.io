@@ -6,56 +6,22 @@
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import matter from "gray-matter";
-import { JSON_SCHEMA, load } from "js-yaml";
 import { marked } from "marked";
+import {
+  FRONT_MATTER,
+  SLUG,
+  displayDate,
+  escapeHtml,
+  indent,
+  injectBetween,
+  toIsoDate,
+  toList,
+  toUrl,
+} from "./shared.mjs";
 
-/**
- * YAML con el esquema JSON: las fechas llegan como texto. Con el esquema por defecto,
- * «2026-02-30» se convertiría sin avisar en el 2 de marzo.
- */
-const FRONT_MATTER = { engines: { yaml: (text) => load(text, { schema: JSON_SCHEMA }) } };
-
-const START = /( *)<!-- posts:start[^>]*-->\n/;
-const END = /\n *<!-- posts:end -->/;
-
-export const escapeHtml = (text) =>
-  String(text).replace(
-    /[&<>"']/g,
-    (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char],
-  );
-
-const indent = (html, spaces) =>
-  html
-    .trim()
-    .split("\n")
-    .map((line) => (line ? " ".repeat(spaces) + line : line))
-    .join("\n");
+export { escapeHtml, toIsoDate };
 
 /* ---------- lectura y validación ---------- */
-
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
-const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-
-/** Solo admite AAAA-MM-DD: «6/12/2026» se leería como 12 de junio. */
-export function toIsoDate(value, file) {
-  const iso = value instanceof Date ? value.toISOString().slice(0, 10) : String(value).trim();
-  const date = new Date(`${iso}T00:00:00Z`);
-  if (!ISO_DATE.test(iso) || Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== iso) {
-    throw new Error(`${file}: «fecha» no es válida (usa AAAA-MM-DD)`);
-  }
-  return iso;
-}
-
-/** Acepta `etiquetas: Redes` y `etiquetas: [Redes, IoT]`. */
-const toList = (value) => (value == null ? [] : Array.isArray(value) ? value : [value]);
-
-function toUrl(value, file) {
-  if (value == null || value === "") return undefined;
-  if (!/^https?:\/\/\S+$/.test(String(value))) {
-    throw new Error(`${file}: «enlace» tiene que empezar por https://`);
-  }
-  return String(value);
-}
 
 export function parsePost(file, source) {
   const { data, content } = matter(source, FRONT_MATTER);
@@ -72,7 +38,7 @@ export function parsePost(file, source) {
     title: data.titulo,
     date: toIsoDate(data.fecha, file),
     platform: data.plataforma || undefined,
-    url: toUrl(data.enlace, file),
+    url: toUrl(data.enlace, file, "enlace"),
     summary: data.resumen,
     tags: toList(data.etiquetas),
     draft: data.borrador === true,
@@ -96,8 +62,6 @@ export async function readPosts(dir) {
 }
 
 /* ---------- HTML ---------- */
-
-const displayDate = (iso) => iso.split("-").reverse().join(".");
 
 export function renderPost(post) {
   const id = `h-post-${post.slug}`;
@@ -132,12 +96,7 @@ export function renderPost(post) {
 }
 
 export function injectPosts(html, posts) {
-  const start = html.match(START);
-  const end = html.match(END);
-  if (!start || !end) throw new Error("index.html: no encuentro las marcas <!-- posts:start --> / <!-- posts:end -->");
-  const pad = start[1].length;
-  const body = posts.map((post) => indent(renderPost(post), pad)).join("\n\n");
-  return html.slice(0, start.index + start[0].length) + body + html.slice(end.index);
+  return injectBetween(html, "posts", (pad) => posts.map((post) => indent(renderPost(post), pad)).join("\n\n"));
 }
 
 /** Si el post más reciente es posterior al <lastmod> de la portada, lo actualiza. */
