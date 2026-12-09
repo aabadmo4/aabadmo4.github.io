@@ -1,5 +1,5 @@
 /**
- * Genera las secciones «Proyectos» y «Publicaciones» de site/index.html desde archivos Markdown.
+ * Genera las secciones «Proyectos» (con «Más repositorios») y «Publicaciones» de site/index.html desde archivos Markdown.
  *
  *   npm run build     actualiza site/index.html y site/sitemap.xml
  *
@@ -12,25 +12,26 @@ import { readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { injectPosts, readPosts, touchSitemap } from "./lib/posts.mjs";
-import { injectProjects, latestPressDate, readProjects } from "./lib/projects.mjs";
+import { injectProjects, injectRepos, latestPressDate, readProjects, readRepos } from "./lib/projects.mjs";
 
 const ROOT = resolve(fileURLToPath(import.meta.url), "../..");
 const INDEX = join(ROOT, "site", "index.html");
 const SITEMAP = join(ROOT, "site", "sitemap.xml");
 
 async function main() {
-  const [posts, projects] = await Promise.all([
+  const [posts, projects, repos] = await Promise.all([
     readPosts(join(ROOT, "posts")),
     readProjects(join(ROOT, "projects")),
+    readRepos(join(ROOT, "projects")),
   ]);
 
-  const html = injectPosts(injectProjects(await readFile(INDEX, "utf8"), projects), posts);
+  const html = injectPosts(injectRepos(injectProjects(await readFile(INDEX, "utf8"), projects), repos), posts);
   await writeFile(INDEX, html);
 
   const latest = [posts[0]?.date, latestPressDate(projects)].filter(Boolean).sort().at(-1);
   if (latest) await writeFile(SITEMAP, touchSitemap(await readFile(SITEMAP, "utf8"), latest));
 
-  console.log(`Proyectos: ${projects.length} · Publicaciones: ${posts.length} → site/index.html`);
+  console.log(`Proyectos: ${projects.length} · Repositorios: ${repos.length} · Publicaciones: ${posts.length} → site/index.html`);
 }
 
 main().catch((error) => {

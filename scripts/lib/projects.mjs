@@ -7,6 +7,7 @@
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import matter from "gray-matter";
+import { JSON_SCHEMA, load } from "js-yaml";
 import { marked } from "marked";
 import {
   FRONT_MATTER,
@@ -160,4 +161,37 @@ export function injectProjects(html, projects) {
   return injectBetween(html, "projects", (pad) =>
     projects.map((project, i) => renderProject(project, i + 1, projects.length, pad)).join("\n\n"),
   );
+}
+
+/* ---------- «Más repositorios» ---------- */
+
+/** Valida el contenido de projects/repositorios.yml: una lista de {nombre, descripcion, url}. */
+export function parseRepos(source, file = "repositorios.yml") {
+  // js-yaml rechaza un documento vacío; un archivo solo con comentarios es una lista vacía.
+  const list = source.replace(/^\s*#.*$/gm, "").trim() ? load(source, { schema: JSON_SCHEMA }) : [];
+  if (!Array.isArray(list)) throw new Error(`${file}: tiene que ser una lista de repositorios`);
+  return list.map((item, index) => {
+    const where = `en el repositorio n.º ${index + 1}`;
+    if (typeof item !== "object" || item === null) throw new Error(`${file}: el repositorio n.º ${index + 1} tiene que llevar nombre, descripcion y url`);
+    required(item, ["nombre", "descripcion", "url"], file, where);
+    return { name: String(item.nombre), description: String(item.descripcion), url: toUrl(item.url, file, "url") };
+  });
+}
+
+export async function readRepos(dir) {
+  return parseRepos(await readFile(join(dir, "repositorios.yml"), "utf8"));
+}
+
+export function renderRepos(repos, pad = 0) {
+  const margin = " ".repeat(pad);
+  return repos
+    .map(
+      (r) =>
+        `${margin}<li><a href="${escapeHtml(r.url)}"><span class="r">${escapeHtml(r.name)}</span><span class="d">${escapeHtml(r.description)}</span><span class="go">→</span></a></li>`,
+    )
+    .join("\n");
+}
+
+export function injectRepos(html, repos) {
+  return injectBetween(html, "repos", (pad) => renderRepos(repos, pad));
 }

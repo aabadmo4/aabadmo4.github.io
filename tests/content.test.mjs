@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { injectPosts, parsePost, readPosts } from "../scripts/lib/posts.mjs";
-import { injectProjects, parseProject, readProjects } from "../scripts/lib/projects.mjs";
+import { injectProjects, injectRepos, parseProject, readProjects, readRepos } from "../scripts/lib/projects.mjs";
 
 const POSTS_DIR = fileURLToPath(new URL("../posts/", import.meta.url));
 const PROJECTS_DIR = fileURLToPath(new URL("../projects/", import.meta.url));
@@ -40,6 +40,11 @@ test("la plantilla de proyectos es válida (si alguien la copia, funciona)", asy
 
 test("index.html está al día: «npm run build» no cambiaría nada", async () => {
   const html = await readFile(new URL("../site/index.html", import.meta.url), "utf8");
-  const built = injectPosts(injectProjects(html, await readProjects(PROJECTS_DIR)), await readPosts(POSTS_DIR));
+  const withProjects = injectProjects(html, await readProjects(PROJECTS_DIR));
+  const built = injectPosts(injectRepos(withProjects, await readRepos(PROJECTS_DIR)), await readPosts(POSTS_DIR));
   assert.equal(built, html, "index.html no coincide con projects/ y posts/: ejecuta «npm run build»");
+});
+
+test("projects/repositorios.yml es válido y no está vacío", async () => {
+  assert.ok((await readRepos(PROJECTS_DIR)).length > 0);
 });

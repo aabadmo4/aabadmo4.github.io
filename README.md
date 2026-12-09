@@ -15,6 +15,7 @@ Lo que se publica está entero en `site/`, que GitHub Actions sube tal cual a Pa
 ```
 projects/                     un .md por proyecto, con sus enlaces y apariciones en medios
   visuales/                   HTML de la imagen o esquema de cada proyecto (opcional)
+  repositorios.yml            «Más repositorios»: nombre, descripción y enlace de cada uno
 posts/                        un .md por publicación (_plantilla.md como modelo)
 scripts/build.mjs             genera «Proyectos» y «Publicaciones» en site/index.html
 scripts/lib/projects.mjs      lógica de los proyectos (validar y generar HTML), sin efectos
@@ -65,7 +66,9 @@ Los colores de ambos temas están en `site/assets/css/tokens.css`.
 2. Para una aparición en medios, añade un elemento a `medios:` del proyecto (fecha AAAA-MM-DD, texto y
    enlace). Se ordenan solos por fecha.
 3. Commit en `main`: la web se regenera y se publica. No edites a mano el HTML entre
-   `<!-- projects:start -->` y `<!-- projects:end -->`.
+   `<!-- projects:start -->` y `<!-- projects:end -->` (ni entre las marcas `repos`).
+
+Para «Más repositorios», añade un bloque a `projects/repositorios.yml` (nombre, descripcion, url).
 
 Un proyecto puede llevar un visual propio: un `.html` en `projects/visuales/` al que apunta `visual:`.
 

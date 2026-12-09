@@ -5,7 +5,16 @@ import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, test } from "node:test";
-import { injectProjects, latestPressDate, parseProject, readProjects, renderProject } from "../scripts/lib/projects.mjs";
+import {
+  injectProjects,
+  injectRepos,
+  latestPressDate,
+  parseProject,
+  parseRepos,
+  readProjects,
+  renderProject,
+  renderRepos,
+} from "../scripts/lib/projects.mjs";
 
 const md = (fields = {}, body = "Descripción.") => {
   const base = { titulo: "Proyecto", orden: 1, estado: "propio" };
@@ -158,5 +167,46 @@ describe("injectProjects y sitemap", () => {
     const b = project({ medios: '\n  - { fecha: 2026-12-03, texto: B, url: "https://b.es" }' });
     assert.equal(latestPressDate([a, b]), "2026-12-03");
     assert.equal(latestPressDate([project()]), undefined);
+  });
+});
+
+describe("«Más repositorios»", () => {
+  const yaml = (extra = "") => `- nombre: repo\n  descripcion: "Hace: algo."\n  url: https://github.com/u/repo\n${extra}`;
+
+  test("lee nombre, descripción y enlace", () => {
+    assert.deepEqual(parseRepos(yaml()), [{ name: "repo", description: "Hace: algo.", url: "https://github.com/u/repo" }]);
+  });
+
+  test("un archivo vacío es una lista vacía", () => {
+    assert.deepEqual(parseRepos("# nada\n"), []);
+  });
+
+  for (const field of ["nombre", "descripcion", "url"]) {
+    test(`sin «${field}» se detiene diciendo cuál falta y en qué repositorio`, () => {
+      const fields = { nombre: "repo", descripcion: "Algo.", url: "https://github.com/u/repo" };
+      delete fields[field];
+      const source = "- " + Object.entries(fields).map(([k, v]) => `${k}: ${v}`).join("\n  ");
+      assert.throws(() => parseRepos(source), new RegExp(`falta «${field}» en el repositorio n\\.º 1`));
+    });
+  }
+
+  test("la url tiene que empezar por https://", () => {
+    assert.throws(() => parseRepos(yaml().replace("https://github.com/u/repo", "github.com/u/repo")), /«url» tiene que empezar por https/);
+  });
+
+  test("tiene que ser una lista", () => {
+    assert.throws(() => parseRepos("nombre: x"), /tiene que ser una lista/);
+  });
+
+  test("escapa el HTML y respeta la sangría de las marcas", () => {
+    const repos = parseRepos(yaml().replace("Hace: algo.", "<b>x</b>"));
+    assert.match(renderRepos(repos, 4), /^ {4}<li><a href="https:\/\/github\.com\/u\/repo"><span class="r">repo<\/span><span class="d">&lt;b&gt;x&lt;\/b&gt;<\/span>/);
+    const out = injectRepos("<ul>\n    <!-- repos:start -->\n    VIEJO\n    <!-- repos:end -->\n</ul>", repos);
+    assert.doesNotMatch(out, /VIEJO/);
+    assert.match(out, /<!-- repos:start -->\n {4}<li>/);
+  });
+
+  test("sin marcas se detiene", () => {
+    assert.throws(() => injectRepos("<ul></ul>", []), /no encuentro las marcas <!-- repos:start/);
   });
 });
