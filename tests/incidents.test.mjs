@@ -54,6 +54,17 @@ describe("tally", () => {
     assert.equal(counts(result, "Z-30").corte, 1);
   });
 
+  test("reconoce los nombres tal como vienen en el JSON real", () => {
+    const result = tally([
+      { nombre: "Calle del Coso", tipo: "Corte" },
+      { nombre: "Calle Pedro Cerbuna", tipo: "Corte" },
+      { nombre: "Avenida de Valencia", tipo: "Suministro" },
+      { nombre: "Calle Maestro Tomás Bretón", tipo: "Obras" },
+    ]);
+    assert.deepEqual(result.map((r) => r.label).sort(), ["Avenida de Valencia", "Calle del Coso".replace("Calle del ", ""), "Pedro Cerbuna"].sort());
+    assert.equal(counts(result, "Avenida de Valencia").otro, 1);
+  });
+
   test("los avisos sin calle conocida no salen en la lista", () => {
     assert.deepEqual(tally([{ nombre: "Calle Inventada", tipo: "Corte" }, { tipo: "Obras" }]), []);
   });
