@@ -22,16 +22,22 @@ describe("kindOf", () => {
 });
 
 describe("ROADS", () => {
-  test("cada vía tiene patrón y etiqueta", () => {
+  test("cada vía tiene patrón, nombres y una posición dentro del esquema", async () => {
+    const html = await readFile(new URL("../site/index.html", import.meta.url), "utf8");
+    const [, , width, height] = html.match(/<svg class="esquema" viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
     for (const road of ROADS) {
       assert.ok(road.pattern instanceof RegExp, road.label);
-      assert.ok(road.label && typeof road.label === "string");
+      assert.ok(road.label && road.short, `${road.label}: faltan nombres`);
+      assert.ok(road.x >= 0 && road.x <= width && road.y >= 0 && road.y <= height, `${road.label} fuera del esquema`);
+      assert.ok(["start", "middle", "end"].includes(road.anchor), road.label);
     }
   });
 
   test("no hay etiquetas repetidas", () => {
-    const labels = ROADS.map((r) => r.label);
-    assert.equal(new Set(labels).size, labels.length);
+    for (const field of ["label", "short"]) {
+      const values = ROADS.map((r) => r[field]);
+      assert.equal(new Set(values).size, values.length, field);
+    }
   });
 });
 
@@ -100,7 +106,7 @@ describe("panel en index.html", () => {
 
   test("tiene los elementos que usa main.js y una cifra por cada tipo", async () => {
     const html = await read();
-    for (const id of ["panel", "vias", "sync"]) assert.match(html, new RegExp(`id="${id}"`), id);
+    for (const id of ["panel", "vias", "sync", "marcadores"]) assert.match(html, new RegExp(`id="${id}"`), id);
     for (const kind of KINDS) assert.match(html, new RegExp(`data-kind="${kind}"`), kind);
     for (const state of ["cargando", "error", "listo"]) assert.match(html, new RegExp(`data-when="${state}"`), state);
   });

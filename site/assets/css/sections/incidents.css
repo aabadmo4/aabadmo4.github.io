@@ -145,3 +145,102 @@
   text-decoration-color: var(--acc);
   text-underline-offset: 3px;
 }
+
+/* esquema de Zaragoza */
+.esquema {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0 14px;
+  box-sizing: border-box;
+}
+.esquema .rio {
+  stroke: var(--ty);
+  stroke-width: 7;
+  fill: none;
+  opacity: 0.3;
+  stroke-linecap: round;
+}
+.esquema .z40 {
+  stroke: var(--mut);
+  stroke-width: 1.2;
+  fill: none;
+  stroke-dasharray: 5 4;
+  opacity: 0.5;
+}
+.esquema .z30 {
+  stroke: var(--mut);
+  stroke-width: 1.6;
+  fill: none;
+  opacity: 0.6;
+}
+.esquema .via {
+  stroke: var(--mut);
+  stroke-width: 1.6;
+  fill: none;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+.esquema .via.au {
+  stroke: var(--ink);
+  stroke-width: 3;
+  opacity: 0.35;
+}
+.esquema .centro {
+  fill: var(--ink);
+}
+.esquema .ref,
+.esquema .lbl {
+  font: 400 12px var(--mono);
+  fill: var(--mut);
+  paint-order: stroke;
+  stroke: var(--bg2);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.esquema .ref.au {
+  fill: var(--ink);
+}
+.esquema .rio-t {
+  font-style: italic;
+  fill: var(--ty);
+}
+.esquema .lbl {
+  font-weight: 500;
+  font-size: 13px;
+  fill: var(--ink);
+}
+.esquema .marker {
+  fill: var(--kind);
+}
+.esquema .num {
+  font: 700 12px var(--mono);
+  fill: var(--bg2);
+}
+.esquema .pu {
+  fill: none;
+  stroke: var(--acc);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pg 2.4s ease-out infinite;
+}
+@keyframes pg {
+  from {
+    transform: scale(0.8);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.panel .leg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 4px 14px 12px;
+  font-size: 11px;
+  color: var(--mut);
+}

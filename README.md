@@ -45,7 +45,8 @@ site/                         ← la web publicada
       incidents/              widget de Obras e Incidencias
         source.js             descarga y valida el JSON en vivo
         kinds.js              clasificación común de avisos (corte, obra, otro)
-        roads.js              calles que se reconocen (patrón y etiqueta)
+        roads.js              calles que se reconocen (patrón, nombre y posición en el esquema)
+        schema.js             esquema de Zaragoza con un círculo por calle con avisos
         streets.js            calles con más avisos, con una barra por tipo
         summary.js            cifras por tipo y por fuente, y hora de los datos
     fonts/                    Victor Mono (OFL), alojada en local

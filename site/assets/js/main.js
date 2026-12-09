@@ -2,6 +2,7 @@
 
 import { initReveal } from "./ui/reveal.js";
 import { fetchIncidents } from "./incidents/source.js";
+import { renderSchema } from "./incidents/schema.js";
 import { renderStreets } from "./incidents/streets.js";
 import { renderSummary } from "./incidents/summary.js";
 
@@ -18,6 +19,7 @@ async function loadLiveData() {
   try {
     const data = await fetchIncidents();
     renderSummary(data, { root: panel, timestamp: document.getElementById("sync") });
+    renderSchema(data.incidencias, { markers: document.getElementById("marcadores") });
     renderStreets(data.incidencias, { list: document.getElementById("vias") });
     setState("listo");
   } catch (error) {

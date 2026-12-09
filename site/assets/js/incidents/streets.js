@@ -20,8 +20,11 @@ const normalize = (text) =>
     .toLowerCase();
 
 const emptyCounts = () => Object.fromEntries(KINDS.map((kind) => [kind, 0]));
-const total = ({ counts }) => KINDS.reduce((sum, kind) => sum + counts[kind], 0);
+export const total = ({ counts }) => KINDS.reduce((sum, kind) => sum + counts[kind], 0);
 export const quantity = (n, kind) => `${n} ${NOUNS[kind][n === 1 ? 0 : 1]}`;
+
+/** El tipo más grave que tiene la calle. */
+export const mainKind = ({ counts }) => KINDS.find((kind) => counts[kind] > 0);
 
 /** Ordena por gravedad: más cortes primero, luego más obras y luego más avisos. */
 const bySeverity = (a, b) =>
