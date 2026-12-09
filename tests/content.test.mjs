@@ -5,8 +5,10 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { injectPosts, parsePost, readPosts } from "../scripts/lib/posts.mjs";
+import { injectProjects, parseProject, readProjects } from "../scripts/lib/projects.mjs";
 
 const POSTS_DIR = fileURLToPath(new URL("../posts/", import.meta.url));
+const PROJECTS_DIR = fileURLToPath(new URL("../projects/", import.meta.url));
 
 test("todos los posts de posts/ son válidos", async () => {
   const posts = await readPosts(POSTS_DIR);
@@ -23,4 +25,21 @@ test("index.html tiene las marcas y recibe un artículo por post", async () => {
   const posts = await readPosts(POSTS_DIR);
   const built = injectPosts(html, posts);
   assert.equal(built.match(/<article class="post"/g).length, posts.length);
+});
+
+test("todos los proyectos de projects/ son válidos", async () => {
+  const projects = await readProjects(PROJECTS_DIR);
+  assert.ok(projects.length > 0, "no hay ningún proyecto");
+});
+
+test("la plantilla de proyectos es válida (si alguien la copia, funciona)", async () => {
+  const source = await readFile(`${PROJECTS_DIR}_plantilla.md`, "utf8");
+  const project = parseProject("plantilla.md", source.replace('url: "https://…"', 'url: "https://example.com"'));
+  assert.ok(project.title);
+});
+
+test("index.html está al día: «npm run build» no cambiaría nada", async () => {
+  const html = await readFile(new URL("../site/index.html", import.meta.url), "utf8");
+  const built = injectPosts(injectProjects(html, await readProjects(PROJECTS_DIR)), await readPosts(POSTS_DIR));
+  assert.equal(built, html, "index.html no coincide con projects/ y posts/: ejecuta «npm run build»");
 });

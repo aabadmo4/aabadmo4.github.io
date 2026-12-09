@@ -13,9 +13,13 @@ La raíz es el repositorio: contenido, herramientas y configuración.
 Lo que se publica está entero en `site/`, que GitHub Actions sube tal cual a Pages.
 
 ```
+projects/                     un .md por proyecto, con sus enlaces y apariciones en medios
+  visuales/                   HTML de la imagen o esquema de cada proyecto (opcional)
 posts/                        un .md por publicación (_plantilla.md como modelo)
-scripts/build.mjs             genera «Publicaciones» en site/index.html desde posts/
+scripts/build.mjs             genera «Proyectos» y «Publicaciones» en site/index.html
+scripts/lib/projects.mjs      lógica de los proyectos (validar y generar HTML), sin efectos
 scripts/lib/posts.mjs         lógica de los posts (validar y generar HTML), sin efectos
+scripts/lib/shared.mjs        piezas comunes: cabecera YAML, fechas, enlaces, marcas
 tests/                        tests automáticos (node:test, sin dependencias)
 .github/workflows/deploy.yml  tests + build + publicación de site/ en cada push a main
 .github/workflows/tests.yml   tests en cada pull request
@@ -54,6 +58,17 @@ site/                         ← la web publicada
 No hay selector manual: la web sigue la preferencia del sistema (`prefers-color-scheme`).
 Los colores de ambos temas están en `site/assets/css/tokens.css`.
 
+## Añadir un proyecto o una aparición en medios
+
+1. Para un proyecto nuevo, copia `projects/_plantilla.md` como `projects/nombre-corto.md` y rellénalo:
+   descripción, cifras, tecnologías, enlaces y `medios`. El `orden` decide su posición.
+2. Para una aparición en medios, añade un elemento a `medios:` del proyecto (fecha AAAA-MM-DD, texto y
+   enlace). Se ordenan solos por fecha.
+3. Commit en `main`: la web se regenera y se publica. No edites a mano el HTML entre
+   `<!-- projects:start -->` y `<!-- projects:end -->`.
+
+Un proyecto puede llevar un visual propio: un `.html` en `projects/visuales/` al que apunta `visual:`.
+
 ## Publicar un post
 
 1. Copia `posts/_plantilla.md` como `posts/AAAA-MM-DD-nombre-corto.md` y rellena la cabecera y el texto.
@@ -81,9 +96,11 @@ npm test
 
 Usan el runner que trae Node (`node:test`). Comprueban:
 
+- **Proyectos** (`tests/projects.test.mjs`): campos obligatorios, listas de cifras, enlaces y medios,
+  fechas, orden, visuales y HTML generado.
 - **Posts** (`tests/posts.test.mjs`, `tests/content.test.mjs`): campos obligatorios, fechas solo en
   formato AAAA-MM-DD, enlaces http(s), campos opcionales, orden, borradores, HTML generado y que
-  todos los posts reales de `posts/` son válidos.
+  todos los posts y proyectos reales son válidos y `index.html` está al día con ellos.
 - **Obras e Incidencias** (`tests/incidents.test.mjs`): clasificación de avisos, recuento por vía y
   por fuente, y carga del JSON en vivo con respuestas simuladas.
 - **Web** (`tests/site.test.mjs`): que existen todos los archivos que enlazan el HTML, el CSS y el JS;

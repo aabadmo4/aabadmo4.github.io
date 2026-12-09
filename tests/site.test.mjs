@@ -110,4 +110,9 @@ describe("indexación", () => {
   test("sitemap.xml tiene la portada con una fecha válida", async () => {
     assert.match(await read("sitemap.xml"), /<loc>https:\/\/aabadmo4\.github\.io\/<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
   });
+
+  test("sitemap.xml solo lista páginas, no archivos de texto como llms.txt", async () => {
+    const locs = [...(await read("sitemap.xml")).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    assert.deepEqual(locs.filter((loc) => /\.(txt|xml)$/.test(loc)), []);
+  });
 });

@@ -1,0 +1,11 @@
+    <div class="code"><div class="bar"><span>docker-compose.yml</span><span>esquema</span></div>
+<pre class="rev" tabindex="0"><span class="ln"><span class="c"># una app para quien gestiona, otra para cada socio</span></span>
+<span class="ln"><span class="k">services</span>:</span>
+<span class="ln">  <span class="k">gestion</span>:       { <span class="k">stack</span>: <span class="s">php · laravel</span> }</span>
+<span class="ln">  <span class="k">portal_socio</span>:  { <span class="k">stack</span>: <span class="s">php · laravel</span> }</span>
+<span class="ln">  <span class="k">db</span>:            { <span class="k">image</span>: <span class="s">mysql</span> }</span>
+<span class="ln"> </span>
+<span class="ln"><span class="c">$</span> docker compose up -d</span>
+<span class="ln"><span class="y"> ✔</span> db            <span class="c">healthy</span></span>
+<span class="ln"><span class="y"> ✔</span> gestion       <span class="c">up</span></span>
+<span class="ln"><span class="y"> ✔</span> portal_socio  <span class="c">up</span></span></pre></div>

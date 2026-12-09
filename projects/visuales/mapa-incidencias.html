@@ -1,0 +1,44 @@
+    <div class="map">
+      <div class="bar"><span>obraseincidenciaszaragoza.es</span><span>esquema · no a escala</span></div>
+      <svg id="mapa" viewBox="0 0 420 340" role="img" aria-label="Esquema de los principales ejes viarios de Zaragoza (Ebro, Z-30, Z-40, A-2, AP-68, rondas y avenidas) con los avisos activos de cada uno">
+        <path class="rv" d="M-10 70C60 85 130 100 170 135S250 160 300 172S390 215 430 275"/>
+        <text class="lbl eb" x="24" y="80">Ebro</text>
+        <ellipse class="ring" cx="210" cy="170" rx="200" ry="152"/>
+        <ellipse class="z30" cx="210" cy="170" rx="120" ry="92"/>
+        <path class="rd au" d="M320 150L416 108M150 120L40 40M150 215L20 288"/>
+        <path class="rd" d="M215 170L266 22M205 170L140 30M212 170L216 322M195 178L12 200M151 116A92 70 0 0 1 269 116M179 236A92 70 0 0 1 119 182M196 188Q215 192 240 184"/>
+        <rect class="pil" x="218" y="154" width="5" height="5"/><text class="lbl pl" x="227" y="160">Pilar</text>
+        <text class="rl au" x="346" y="56">Z-40</text><text class="rl au" x="304" y="240">Z-30</text>
+        <text class="rl au" x="414" y="100" text-anchor="end">A-2 · Barcelona</text>
+        <text class="rl au" x="44" y="32">AP-68 · Bilbao</text>
+        <text class="rl au" x="6" y="306">A-2 · Madrid</text>
+        <text class="rl" x="136" y="19" text-anchor="end">Av. Navarra</text>
+        <text class="rl" x="272" y="26">Av. Cataluña</text>
+        <text class="rl" x="222" y="334">Av. Valencia</text>
+        <text class="rl" x="14" y="216">Av. Madrid</text>
+        <text class="rl" x="210" y="90" text-anchor="middle">Ronda Norte</text>
+        <text class="rl" x="176" y="252" text-anchor="end">R. Hispanidad</text>
+        <g id="mk"></g>
+      </svg>
+      <div class="leg"><span><span class="dot is-corte" aria-hidden="true"></span>corte</span><span><span class="dot is-obra" aria-hidden="true"></span>obra</span><span><span class="dot is-otro" aria-hidden="true"></span>otros</span><span>orientación aproximada</span></div>
+      <ul class="avisos" id="avisos" aria-label="Avisos principales por vía">
+        <li><span class="dot is-corte" aria-hidden="true"></span>Pedro Cerbuna <b>3 cortes</b></li>
+        <li><span class="dot is-corte" aria-hidden="true"></span>Av. Valencia <b>2 cortes</b></li>
+        <li><span class="dot is-corte" aria-hidden="true"></span>Coso <b>1 corte</b></li>
+        <li><span class="dot is-obra" aria-hidden="true"></span>R. Hispanidad <b>1 obra</b></li>
+        <li><span class="dot is-obra" aria-hidden="true"></span>Mª Agustín <b>1 obra</b></li>
+      </ul>
+      <div class="tabla" id="tabla">
+        <table>
+          <caption>Incidencias en el mapa, por tipo y fuente · datos del <time id="sync" datetime="2026-11-30T00:01+01:00">30.11.2026, 00:01</time></caption>
+          <thead><tr><th scope="col">Tipo</th><th scope="col">Ayuntamiento</th><th scope="col">DGT</th><th scope="col">Total</th></tr></thead>
+          <tbody>
+            <tr data-kind="corte"><th scope="row"><span class="dot is-corte" aria-hidden="true"></span>Cortes</th><td data-source="Ayuntamiento">17</td><td data-source="DGT">0</td><td data-source="total">17</td></tr>
+            <tr data-kind="obra"><th scope="row"><span class="dot is-obra" aria-hidden="true"></span>Obras</th><td data-source="Ayuntamiento">10</td><td data-source="DGT">3</td><td data-source="total">13</td></tr>
+            <tr data-kind="otro"><th scope="row"><span class="dot is-otro" aria-hidden="true"></span>Otros</th><td data-source="Ayuntamiento">28</td><td data-source="DGT">3</td><td data-source="total">31</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Total</th><td data-source="Ayuntamiento">55</td><td data-source="DGT">6</td><td data-source="total">61</td></tr></tfoot>
+        </table>
+        <p><a href="https://obraseincidenciaszaragoza.es/data/incidencias.json">ver los datos (JSON) ↗</a></p>
+      </div>
+    </div>
