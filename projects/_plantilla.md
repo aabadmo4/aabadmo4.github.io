@@ -10,6 +10,7 @@ cifras:                      # opcional: datos destacados
   - { valor: "0", etiqueta: servidores }
 enlaces:                     # opcional: botones; el texto puede llevar ↗ o →
   - { texto: ver el código →, url: "https://github.com/usuario/repo" }
+aviso: "Texto corto bajo los enlaces, p. ej. si el proyecto está archivado."   # opcional
 medios:                      # opcional: apariciones en medios; se ordenan solas por fecha
   - fecha: 2026-12-06        # AAAA-MM-DD
     texto: "Medio: título de la pieza"

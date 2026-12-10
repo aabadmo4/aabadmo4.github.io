@@ -87,6 +87,13 @@
 .links a:hover {
   color: var(--acc);
 }
+.feat .aviso {
+  margin: 14px 0 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--fn);
+  font-size: 13px;
+  color: var(--mut);
+}
 /* tipos de aviso: cada uno fija su color y lo usan puntos y marcadores */
 .is-corte {
   --kind: var(--acc);
