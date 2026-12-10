@@ -71,6 +71,7 @@ export function parseProject(file, source) {
       text: String(l.texto),
       url: toUrl(l.url, file, "url"),
     })),
+    notice: data.aviso ? String(data.aviso) : undefined,
     press: toItems(data.medios, "medios", file, ["fecha", "texto", "url"])
       .map((m) => ({ date: toIsoDate(m.fecha, file), text: String(m.texto), url: toUrl(m.url, file, "url") }))
       .sort((a, b) => a.date.localeCompare(b.date)),
@@ -137,6 +138,7 @@ export function renderProject(project, position, total, pad = 0) {
   if (project.links.length) {
     lines.push(`    <div class="links">${project.links.map((l) => link(l.url, l.text)).join("")}</div>`);
   }
+  if (project.notice) lines.push(`    <p class="aviso">${escapeHtml(project.notice)}</p>`);
   if (project.press.length) {
     lines.push(
       `    <p class="mh" id="${pressId}">En los medios</p>`,

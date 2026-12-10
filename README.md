@@ -63,7 +63,7 @@ Los colores de ambos temas están en `site/assets/css/tokens.css`.
 ## Añadir un proyecto o una aparición en medios
 
 1. Para un proyecto nuevo, copia `projects/_plantilla.md` como `projects/nombre-corto.md` y rellénalo:
-   descripción, cifras, tecnologías, enlaces y `medios`. El `orden` decide su posición.
+   descripción, cifras, tecnologías, enlaces, un `aviso` opcional (p. ej. «proyecto archivado») y `medios`. El `orden` decide su posición.
 2. Para una aparición en medios, añade un elemento a `medios:` del proyecto (fecha AAAA-MM-DD, texto y
    enlace). Se ordenan solos por fecha.
 3. Commit en `main`: la web se regenera y se publica. No edites a mano el HTML entre

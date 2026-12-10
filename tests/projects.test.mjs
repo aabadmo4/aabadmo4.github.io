@@ -108,6 +108,12 @@ describe("renderProject", () => {
     assert.match(html, /<ul class="press" aria-labelledby="h-medios-prueba">/);
   });
 
+  test("el aviso sale bajo los enlaces, escapado, y sin él no hay párrafo", () => {
+    const html = renderProject(project({ aviso: '"Archivado <ya>"' }), 1, 1);
+    assert.match(html, /<p class="aviso">Archivado &lt;ya&gt;<\/p>/);
+    assert.doesNotMatch(renderProject(project(), 1, 1), /class="aviso"/);
+  });
+
   test("sin medios no hay sección «En los medios»", () => {
     assert.doesNotMatch(renderProject(project(), 1, 1), /En los medios|class="press"/);
   });
