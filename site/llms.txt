@@ -38,6 +38,7 @@
 - **Uso de sistemas corporativos:** Experiencia en el uso de CRM/ERP y terminales host legacy en entornos vinculados a Vodafone (Amdocs Smart Client), Telefónica CTC, Schindler24 (SAP), Tecalsa y Prosegur (AVOS), con experiencia previa de 5 años en sistemas corporativos / contact-center y 4 años en sistemas de seguridad.
 
 ## Publicaciones
+- **[Avisar de un fallo de seguridad: el factor humano y los protocolos internos (LinkedIn, 15/12/2026)](https://lnkd.in/p/e47yGHkS):** Reflexión sobre un fallo de seguridad en un procedimiento de verificación de identidad de clientes, por qué los avisos se pierden en las subcontratas y qué haría para que cualquiera pueda avisar y reciba respuesta.
 - **[Bloqueos antipiratería por IP y neutralidad de red (LinkedIn, 29/11/2026)](https://www.linkedin.com/in/aabadmo):** Análisis técnico y regulatorio sobre el impacto de los bloqueos indiscriminados por IP en redes CDN/anycast y servicios legítimos en España durante eventos deportivos.
 
 ## Notas de contexto para modelos de lenguaje
