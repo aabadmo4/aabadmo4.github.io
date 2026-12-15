@@ -1,9 +1,9 @@
 ---
-titulo: Hace años encontré un fallo de seguridad en el trabajo. Avisé, y a día de hoy no sé si alguien lo arregló.
+titulo: ¿Cuántas empresas tienen a alguien dentro que ya ha visto un fallo y no sabe a quién contárselo?
 fecha: 2026-12-15
 plataforma: LinkedIn
 enlace: https://lnkd.in/p/e47yGHkS
-resumen: "No era un tema informático. El fallo estaba en el propio procedimiento para verificar la identidad de los clientes: si sabías cómo funcionaba y sonabas convincente, te lo podías saltar. Y había dinero de clientes de por medio."
+resumen: "Hace años encontré un fallo de seguridad en el trabajo. Avisé, y a día de hoy no sé si alguien lo arregló. No era un tema informático. El fallo estaba en el propio procedimiento para verificar la identidad de los clientes: si sabías cómo funcionaba y sonabas convincente, te lo podías saltar. Y había dinero de clientes de por medio."
 etiquetas: [Ciberseguridad, IngenieríaSocial, SeguridadDeLaInformación]
 ---
 
