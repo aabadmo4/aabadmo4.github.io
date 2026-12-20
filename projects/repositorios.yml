@@ -11,3 +11,7 @@
 - nombre: org-ci-workflows
   descripcion: Workflows de CI que se escriben una vez y usan todos los repos de TechECS.
   url: https://github.com/TechECS/org-ci-workflows
+
+- nombre: zaramapa-estado
+  descripcion: Panel que dice casi en tiempo real si funcionan las webs de ZaraMapa y si están en contingencia por los bloqueos de LaLiga.
+  url: https://github.com/TechECS/zaramapa-estado
