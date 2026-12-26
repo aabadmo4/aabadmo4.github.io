@@ -74,7 +74,7 @@
 
   <!-- projects:start · generado desde projects/*.md con «npm run build»; no editar a mano -->
   <article class="feat" aria-labelledby="h-obras-e-incidencias-zaragoza">
-    <p class="pj">Proyecto 1/2 · principal · en producción</p>
+    <p class="pj">Proyecto 1/3 · principal · en producción</p>
     <div class="info">
       <h3 id="h-obras-e-incidencias-zaragoza">Obras e Incidencias Zaragoza</h3>
       <p>Me cansé de encontrarme calles cortadas sin aviso y construí el mapa que faltaba. Cruza los datos de obras y cortes del Ayuntamiento y de la DGT, y se actualiza solo con GitHub Actions. Sin servidor que mantener ni nada que pagar.</p>
@@ -132,8 +132,36 @@
     </div>
   </article>
 
+  <article class="feat" aria-labelledby="h-arqueologia-sonora-web">
+    <p class="pj">Proyecto 2/3 · propio · TechECS_EU</p>
+    <div class="info">
+      <h3 id="h-arqueologia-sonora-web">Arqueología Sonora</h3>
+      <p>Excavamos canciones: microdocumentales de música de un minuto, con sus fuentes, que se publican en TikTok, YouTube e Instagram. La web reúne cada «capa»: una canción y su historia, escrita en un archivo Markdown, que un único paso de build convierte en página y GitHub Actions publica. Los vídeos solo se cargan al pulsarlos.</p>
+      <div class="stats"><div><b>1 min</b>por microdocumental</div><div><b>0</b>dependencias en el navegador</div></div>
+      <ul class="chips" aria-label="Tecnologías"><li>Python</li><li>FFmpeg</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Actions</li></ul>
+      <div class="links"><a href="https://aabadmo4.github.io/arqueologia-sonora-web/">abrir la web ↗</a><a href="https://www.tiktok.com/@arqueologia_sonora">TikTok ↗</a><a href="https://www.youtube.com/@arqueologia.sonora">YouTube ↗</a><a href="https://www.instagram.com/arqueologia.sonora/">Instagram ↗</a><a href="https://github.com/aabadmo4/arqueologia-sonora-web">ver el código de la web →</a></div>
+      <p class="aviso">Los episodios se producen con un pipeline propio en Python (voz en off, mezcla, montaje y render con FFmpeg) que vive en un repositorio privado: aabadmo4/arqueologia-sonora.</p>
+    </div>
+    <div class="vis">
+    <div class="code"><div class="bar"><span>capas/006-bjork-declare-independence.md</span><span>una capa</span></div>
+<pre class="rev" tabindex="0"><span class="ln"><span class="c">---</span></span>
+<span class="ln"><span class="k">artista</span>: <span class="s">Björk</span></span>
+<span class="ln"><span class="k">cancion</span>: <span class="s">Declare Independence</span></span>
+<span class="ln"><span class="k">anio</span>: <span class="s">2007</span></span>
+<span class="ln"><span class="k">genero</span>: <span class="s">Art pop</span></span>
+<span class="ln"><span class="k">fuentes</span>:</span>
+<span class="ln">  - <span class="s">Wikipedia, «Declare Independence»</span></span>
+<span class="ln">  - <span class="s">«Inside Björk», documental, 2003</span></span>
+<span class="ln"><span class="c">---</span></span>
+<span class="ln">Esta canción enfadó a un gobierno entero.</span>
+<span class="ln"> </span>
+<span class="ln"><span class="c">$</span> npm run build</span>
+<span class="ln"><span class="y"> ✔</span> capas <span class="c">→ site/index.html</span></span></pre></div>
+    </div>
+  </article>
+
   <article class="feat" aria-labelledby="h-asoges">
-    <p class="pj">Proyecto 2/2 · propio · archivado · ZAC Zaragoza Activa</p>
+    <p class="pj">Proyecto 3/3 · propio · archivado · ZAC Zaragoza Activa</p>
     <div class="info">
       <h3 id="h-asoges">AsoGES</h3>
       <p>Un CRM web para asociaciones: una aplicación de gestión para quien las dirige y un portal para cada socio, separadas como microservicios y empaquetadas con Docker. Una de las 30 ideas elegidas, entre 132, en el programa “Convierte tu idea en un negocio” de Zaragoza Activa (2021).</p>
