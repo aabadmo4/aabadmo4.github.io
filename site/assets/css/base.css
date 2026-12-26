@@ -78,9 +78,13 @@ a:focus-visible {
   color: var(--ink);
   font-weight: 500;
 }
+.site nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
 .site a {
   text-decoration: none;
-  margin-left: 18px;
 }
 .site a:hover {
   color: var(--acc);

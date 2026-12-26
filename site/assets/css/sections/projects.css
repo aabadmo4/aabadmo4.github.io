@@ -3,6 +3,7 @@
 /* proyectos: cada uno abre con su cabecera numerada */
 .feat {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* en móvil, el código ancho se desplaza dentro de su caja */
   gap: 22px 36px;
   margin-top: 72px;
 }
