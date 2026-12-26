@@ -103,6 +103,20 @@ describe("HTML de index.html", () => {
 });
 
 describe("indexación", () => {
+  test("los datos estructurados presentan la web como el portfolio de una persona y sus proyectos", async () => {
+    const html = await read("index.html");
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])["@graph"];
+    const byType = (type) => graph.find((node) => node["@type"] === type);
+    const person = byType("Person");
+    assert.equal(byType("ProfilePage").mainEntity["@id"], person["@id"]);
+    for (const type of ["WebApplication", "CreativeWorkSeries"]) {
+      const project = byType(type);
+      assert.equal(project.creator["@id"], person["@id"]);
+      assert.ok(html.includes(`>${project.name}</h3>`), `${project.name} no está en la página`);
+      for (const url of [project.url, ...(project.sameAs ?? [])]) assert.ok(html.includes(`href="${url}"`), `${url} no está enlazada`);
+    }
+  });
+
   test("robots.txt apunta al sitemap", async () => {
     assert.match(await read("robots.txt"), /Sitemap: https:\/\/aabadmo4\.github\.io\/sitemap\.xml/);
   });
