@@ -2,7 +2,6 @@
 titulo: Arqueología Sonora
 orden: 2
 estado: propio · TechECS_EU
-visual: capa-arqueologia-sonora
 tecnologias: [Python, FFmpeg, HTML, CSS, JavaScript, GitHub Actions]
 cifras:
   - { valor: 1 min, etiqueta: por microdocumental }
