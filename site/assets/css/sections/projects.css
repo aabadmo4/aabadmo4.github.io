@@ -144,16 +144,18 @@
   height: auto;
 }
 .marca-cuerpo {
-  padding: 28px 28px 24px;
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  gap: 28px;
+  padding: 20px 28px;
   background: #1d1422;
 }
-.marca .marca-logo {
-  max-width: 300px;
+.marca-torre {
+  max-width: 230px;
 }
-.marca .marca-torre {
-  width: 70%;
-  max-width: 300px;
-  margin: 28px auto 0;
+.marca-logo {
+  max-width: 230px;
 }
 /* muestras con su nombre dentro */
 .marca-piezas {
