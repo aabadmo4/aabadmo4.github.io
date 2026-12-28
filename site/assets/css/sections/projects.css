@@ -144,47 +144,41 @@
   height: auto;
 }
 .marca-cuerpo {
-  display: grid;
-  grid-template-columns: 2fr 3fr;
-  align-items: center;
-  gap: 28px;
-  padding: 20px 28px;
+  padding: 28px 28px 24px;
   background: #1d1422;
 }
-.marca-torre {
-  max-width: 230px;
+.marca .marca-logo {
+  max-width: 300px;
 }
-.marca-logo {
-  max-width: 230px;
+.marca .marca-torre {
+  width: 70%;
+  max-width: 300px;
+  margin: 28px auto 0;
 }
-/* cada pieza: la muestra arriba, lisa y sin texto encima, y su nombre debajo */
+/* muestras con su nombre dentro */
 .marca-piezas {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--line);
-  color: var(--mut);
+  background: #1d1422;
+  color: #f6f7f2;
   font-size: 11px;
 }
 .marca-piezas li {
-  padding-bottom: 6px;
-  text-align: center;
+  display: flex;
+  align-items: end;
+  min-height: 84px;
+  padding: 10px 12px;
 }
-.marca-piezas li + li {
-  border-left: 1px solid var(--line);
-}
-.marca-piezas li::before {
-  content: "";
-  display: block;
-  height: 40px;
-  margin-bottom: 6px;
-  background: #1d1422;
-}
-.marca-piezas .es-verde::before {
+.es-verde {
   background: #0b6b4f;
 }
-.marca-piezas .es-azulejo::before {
-  background: url("../../img/techecs/azulejo.svg") center / 40px;
+.es-azulejo {
+  background: url("../../img/techecs/azulejo.svg") 0 0 / 84px;
+}
+.es-azulejo span {
+  background: #1d1422;
+  padding: 0 6px;
 }
