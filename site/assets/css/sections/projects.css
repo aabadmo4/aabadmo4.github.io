@@ -157,3 +157,34 @@
 .marca-logo {
   max-width: 230px;
 }
+/* cada pieza: la muestra arriba, lisa y sin texto encima, y su nombre debajo */
+.marca-piezas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  color: var(--mut);
+  font-size: 11px;
+}
+.marca-piezas li {
+  padding-bottom: 6px;
+  text-align: center;
+}
+.marca-piezas li + li {
+  border-left: 1px solid var(--line);
+}
+.marca-piezas li::before {
+  content: "";
+  display: block;
+  height: 40px;
+  margin-bottom: 6px;
+  background: #1d1422;
+}
+.marca-piezas .es-verde::before {
+  background: #0b6b4f;
+}
+.marca-piezas .es-azulejo::before {
+  background: url("../../img/techecs/azulejo.svg") center / 40px;
+}
