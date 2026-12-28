@@ -5,7 +5,7 @@
 ## Portfolio y contacto
 - [Portfolio de Adán Nahir Abad Mora](https://aabadmo4.github.io/): Su web personal. Perfil profesional, proyectos, publicaciones, laboratorio técnico y trayectoria.
 - [Obras e Incidencias Zaragoza](https://obraseincidenciaszaragoza.es/): Mapa web en producción con actualización horaria automatizada mediante GitHub Actions sobre datos de obras e incidencias del Ayuntamiento de Zaragoza y la DGT (licencia AGPLv3).
-- [Arqueología Sonora](https://aabadmo4.github.io/arqueologia-sonora-web/): Microdocumentales de música de un minuto, con sus fuentes. Es su proyecto musical actual.
+- [Arqueología Sonora](https://arqueologiasonora.techecs.eu/): Microdocumentales de música de un minuto, con sus fuentes. Es su proyecto musical actual.
 - [TechECS_EU](https://www.techecs.eu/): Web de su organización: servicios, proyectos en marcha y prototipos.
 - [LinkedIn (aabadmo)](https://www.linkedin.com/in/aabadmo): Perfil profesional, publicaciones técnicas y contacto directo.
 - [GitHub (aabadmo4)](https://github.com/aabadmo4): Repositorios de proyectos, utilidades y automatización.
@@ -24,7 +24,7 @@
 
 ## Proyectos destacados
 - **[Obras e Incidencias Zaragoza](https://obraseincidenciaszaragoza.es/):** Aplicación web sin servidor propio (`0 servidores`) que cruza y actualiza cada hora incidencias viarias del Ayuntamiento de Zaragoza y la DGT mediante GitHub Actions. Código abierto bajo licencia AGPLv3.
-- **[Arqueología Sonora](https://aabadmo4.github.io/arqueologia-sonora-web/):** Microdocumentales de música de un minuto («capas»), con sus fuentes, publicados en TikTok (@arqueologia_sonora), YouTube (@arqueologia.sonora) e Instagram (arqueologia.sonora). La web es un sitio estático generado desde archivos Markdown con un único paso de build en Node.js y publicado con GitHub Actions, sin dependencias en el navegador. Los episodios se producen con un pipeline propio en Python y FFmpeg, alojado en un repositorio privado (`aabadmo4/arqueologia-sonora`). Un proyecto de TechECS_EU. Código de la web abierto en `github.com/aabadmo4/arqueologia-sonora-web`.
+- **[Arqueología Sonora](https://arqueologiasonora.techecs.eu/):** Microdocumentales de música de un minuto («capas»), con sus fuentes, publicados en TikTok (@arqueologia_sonora), YouTube (@arqueologia.sonora) e Instagram (arqueologia.sonora). La web es un sitio estático generado desde archivos Markdown con un único paso de build en Node.js y publicado con GitHub Actions, sin dependencias en el navegador. Los episodios se producen con un pipeline propio en Python y FFmpeg, alojado en un repositorio privado (`aabadmo4/arqueologia-sonora`). Un proyecto de TechECS_EU. Código de la web abierto en `github.com/aabadmo4/arqueologia-sonora-web`.
 - **[Web y marca de TechECS_EU](https://www.techecs.eu/):** Web de su organización, en HTML y CSS, sin dependencias, sin cookies y sin rastrear las visitas. La marca es propia y se inspira en el mudéjar aragonés: el verde y el manganeso de la cerámica, las tramas de ladrillo de las torres y la estrella de ocho puntas de los azulejos. El guion bajo del nombre es «la base»: continua si un proyecto está en marcha y a trazos si es un prototipo. Código en `github.com/TechECS/techecs-web`.
 - **AsoGES:** CRM web para asociaciones compuesto por aplicación de gestión y portal para socios separados como microservicios con PHP, Laravel, MySQL y Docker. Seleccionado entre las 30 ideas de 132 en el programa "Convierte tu idea en un negocio" de Zaragoza Activa (2021).
 - **Otros repositorios en `github.com/aabadmo4`:**
