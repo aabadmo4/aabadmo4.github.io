@@ -136,55 +136,24 @@
   letter-spacing: 0.06em;
   font-style: normal;
 }
-/* marca de TechECS_EU: colores fijos de su manual, iguales en tema claro y oscuro */
-.marca {
-  --verde: #0b6b4f;
-  --manganeso: #1d1422;
-  --esmalte: #f6f7f2;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  overflow: hidden;
-  color: var(--esmalte);
-}
+/* marca de TechECS_EU, según su manual: color liso de borde a borde, logotipo «sobre manganeso»
+   y, alrededor de él, al menos el alto de su «T» (un 12 % de su ancho). Igual en tema claro y oscuro. */
 .marca img {
   display: block;
+  width: 100%;
   height: auto;
 }
-.marca-portada {
-  background: var(--verde);
-  padding: 32px 28px 28px;
-}
-.marca-logo {
-  width: min(100%, 300px);
+.marca-cuerpo {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  gap: 28px;
+  padding: 20px 28px;
+  background: #1d1422;
 }
 .marca-torre {
-  width: min(82%, 340px);
-  margin: 28px auto 0;
+  max-width: 230px;
 }
-.marca-piezas {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  font-size: 11px;
-}
-.marca-piezas li {
-  display: flex;
-  align-items: end;
-  min-height: 84px;
-  padding: 10px 12px;
-}
-.es-verde {
-  background: var(--verde);
-}
-.es-manganeso {
-  background: var(--manganeso);
-}
-.es-azulejo {
-  background: url("../../img/techecs/azulejo.svg") 0 0 / 84px;
-}
-.es-azulejo span {
-  background: var(--manganeso);
-  padding: 0 6px;
+.marca-logo {
+  max-width: 230px;
 }
