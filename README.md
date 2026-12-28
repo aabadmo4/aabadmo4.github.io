@@ -90,6 +90,9 @@ npm install         # solo la primera vez
 npm start           # regenera las publicaciones y sirve site/ en http://localhost:8000
 ```
 
+`npm run build` añade a cada hoja de estilo una huella de su contenido (`?v=…`) para que, al publicar un
+cambio, el navegador no use la copia antigua.
+
 Los módulos de JavaScript necesitan un servidor; no funcionan abriendo `index.html` con doble clic.
 
 ## Tests

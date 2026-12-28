@@ -3,6 +3,7 @@
  * escapar HTML y sustituir lo que hay entre dos marcas de index.html. No escribe nada.
  */
 
+import { createHash } from "node:crypto";
 import { JSON_SCHEMA, load } from "js-yaml";
 
 /**
@@ -62,4 +63,19 @@ export function injectBetween(html, name, render) {
   const end = html.match(new RegExp(`\\n *<!-- ${name}:end -->`));
   if (!start || !end) throw new Error(`index.html: no encuentro las marcas <!-- ${name}:start --> / <!-- ${name}:end -->`);
   return html.slice(0, start.index + start[0].length) + render(start[1].length) + html.slice(end.index);
+}
+
+/**
+ * Añade `?v=<huella del contenido>` a las hojas de estilo enlazadas. Si una cambia, cambia su dirección
+ * y el navegador no mezcla la página nueva con la copia antigua que tenía guardada.
+ * `read(ruta)` devuelve el contenido de la hoja.
+ */
+export async function versionStyles(html, read) {
+  const links = [...html.matchAll(/(<link rel="stylesheet" href=")([^"?]+)(?:\?[^"]*)?"/g)];
+  let out = html;
+  for (const [tag, open, path] of links) {
+    const hash = createHash("sha256").update(await read(path)).digest("hex").slice(0, 8);
+    out = out.replace(tag, `${open}${path}?v=${hash}"`);
+  }
+  return out;
 }

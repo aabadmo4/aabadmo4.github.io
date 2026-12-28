@@ -5,6 +5,7 @@ import { readFile, readdir, stat } from "node:fs/promises";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, test } from "node:test";
+import { versionStyles } from "../scripts/lib/shared.mjs";
 
 const SITE = fileURLToPath(new URL("../site/", import.meta.url));
 const read = (path) => readFile(join(SITE, path), "utf8");
@@ -59,8 +60,20 @@ describe("recursos locales", () => {
     const html = await read("index.html");
     for (const file of await filesIn(join(SITE, "assets/css"), ".css")) {
       const path = relative(SITE, file).split("\\").join("/");
-      assert.ok(html.includes(`href="${path}"`), `${path} no se carga`);
+      assert.ok(html.includes(`href="${path}?v=`), `${path} no se carga`);
     }
+  });
+});
+
+describe("versionStyles", () => {
+  const link = '<link rel="stylesheet" href="a.css">';
+  const version = (html, css) => versionStyles(html, async () => css);
+
+  test("la dirección cambia solo si cambia el contenido de la hoja", async () => {
+    const one = await version(link, "a{}");
+    assert.match(one, /href="a\.css\?v=[0-9a-f]{8}"/);
+    assert.equal(await version(one, "a{}"), one);
+    assert.notEqual(await version(one, "b{}"), one);
   });
 });
 
