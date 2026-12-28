@@ -7,7 +7,7 @@ cifras:
   - { valor: 1 min, etiqueta: por microdocumental }
   - { valor: "0", etiqueta: dependencias en el navegador }
 enlaces:
-  - { texto: abrir la web ↗, url: "https://aabadmo4.github.io/arqueologia-sonora-web/" }
+  - { texto: abrir la web ↗, url: "https://arqueologiasonora.techecs.eu/" }
   - { texto: TikTok ↗, url: "https://www.tiktok.com/@arqueologia_sonora" }
   - { texto: YouTube ↗, url: "https://www.youtube.com/@arqueologia.sonora" }
   - { texto: Instagram ↗, url: "https://www.instagram.com/arqueologia.sonora/" }
