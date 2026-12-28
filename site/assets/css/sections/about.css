@@ -20,6 +20,9 @@
   color: var(--ink);
   font-weight: 500;
 }
+.about .links {
+  margin: 18px 0 24px;
+}
 .sys {
   max-width: 46em;
   margin: 28px 0 0;
