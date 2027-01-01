@@ -1,7 +1,7 @@
 ---
 titulo: ZaraMapa
-orden: 2
-estado: propio · TechECS_EU · en producción
+orden: 1
+estado: principal · TechECS_EU · en producción
 visual: capas-zaramapa
 tecnologias: [JavaScript, Leaflet, Cloudflare, Netlify, GitHub Actions]
 cifras:

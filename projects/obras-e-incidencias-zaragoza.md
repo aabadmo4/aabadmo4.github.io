@@ -1,7 +1,7 @@
 ---
 titulo: Obras e Incidencias Zaragoza
-orden: 1
-estado: principal · en producción
+orden: 2
+estado: propio · en producción
 visual: panel-incidencias
 cifras:
   - { valor: cada hora, etiqueta: actualización }
