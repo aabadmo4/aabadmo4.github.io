@@ -122,8 +122,9 @@ describe("indexación", () => {
     const byType = (type) => graph.find((node) => node["@type"] === type);
     const person = byType("Person");
     assert.equal(byType("ProfilePage").mainEntity["@id"], person["@id"]);
-    for (const type of ["WebApplication", "CreativeWorkSeries"]) {
-      const project = byType(type);
+    const projects = graph.filter((node) => ["WebApplication", "CreativeWorkSeries"].includes(node["@type"]));
+    assert.ok(projects.length >= 3);
+    for (const project of projects) {
       assert.equal(project.creator["@id"], person["@id"]);
       assert.ok(html.includes(`>${project.name}</h3>`), `${project.name} no está en la página`);
       for (const url of [project.url, ...(project.sameAs ?? [])]) assert.ok(html.includes(`href="${url}"`), `${url} no está enlazada`);
